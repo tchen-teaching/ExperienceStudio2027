@@ -15,8 +15,8 @@ function clock(time, suffix = true) {
     (suffix ? (+h < 12 ? ' am' : ' pm') : '');
 }
 
-function eventButton([date, start, end, title, description], weekday) {
-  const button = document.createElement('button');
+function eventButton([date, start, end, title, description, lab, topic, direct], weekday) {
+  const button = document.createElement(direct ? 'a' : 'button');
   const duration = minutes(end) - minutes(start);
   const range = clock(start, minutes(start) < 720 && minutes(end) >= 720) + ' – ' + clock(end);
   button.className = 'event';
@@ -24,17 +24,34 @@ function eventButton([date, start, end, title, description], weekday) {
   button.style.setProperty('--length', (Math.min(minutes(end), 720) - minutes(start)) / 60);
   if (duration <= 30) button.classList.add('short');
   if (minutes(end) > 720) button.classList.add('continues');
-  button.setAttribute('aria-haspopup', 'dialog');
-  button.setAttribute('aria-label', title + ', ' + weekday + ', January ' + date + ', ' + range);
+  const topicLabel = topic ? ' · ' + topic : '';
+  button.setAttribute('aria-label', title + topicLabel + ', ' + weekday + ', January ' + date + ', ' + range);
   const label = document.createElement('b');
   label.textContent = title;
   const time = document.createElement('span');
   time.textContent = range;
   button.append(label, time);
+  if (topic) {
+    const part = document.createElement('span');
+    part.className = 'topic';
+    part.textContent = topic;
+    button.append(part);
+  }
+  if (direct) {
+    button.href = lab;
+    return button;
+  }
+  button.setAttribute('aria-haspopup', 'dialog');
   button.onclick = () => {
     dialog.querySelector('#activity').textContent = title;
     dialog.querySelector('#when').textContent = weekday + ', January ' + date + ' · ' + range + ' (Shanghai)';
-    dialog.querySelector('#details').textContent = description;
+    const details = dialog.querySelector('#details');
+    details.textContent = [topic, description].filter(Boolean).join(' — ');
+    details.hidden = !details.textContent;
+    const link = dialog.querySelector('#lab-link');
+    link.hidden = !lab;
+    if (lab) link.href = lab;
+    else link.removeAttribute('href');
     dialog.showModal();
   };
   return button;

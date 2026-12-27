@@ -1,0 +1,66 @@
+# Events without handouts. All times are Shanghai local time.
+- date: '2027-01-04'
+  start: '11:00'
+  end: '12:00'
+  title: Project Intros (Diane)
+  description: Diane introduces the partner projects. Listen for who would use each tool, what they do today, and which questions
+    you’d like to ask them.
+- date: '2027-01-05'
+  start: 09:00
+  end: 09:30
+  title: Project Groups
+  description: Meet your project group. Compare what you understood from the project introductions and identify the first
+    things you need to learn from your partner.
+- date: '2027-01-05'
+  start: '11:00'
+  end: '12:00'
+  title: AI Thinking Class Visit
+  description: Visit the AI Thinking class. Notice where people use AI in their work and what they do to check its responses.
+- date: '2027-01-07'
+  start: 09:00
+  end: '10:00'
+  title: Agents
+  description: Follow a coding agent as it chooses a tool, reads the result, and decides what to do next. Identify points
+    where a person should review its work.
+- date: '2027-01-07'
+  start: '10:00'
+  end: '12:00'
+  title: NYUSH Staff AI Class Event
+  description: Join NYU Shanghai staff for a class event on AI. Listen for recurring tasks that staff find difficult and the
+    constraints a useful tool would have to meet.
+- date: '2027-01-08'
+  start: 09:00
+  end: 09:30
+  title: Version Control
+  description: See how Git records changes to a project. Learn to inspect a change, save a working version, and find an earlier
+    version when something breaks.
+- date: '2027-01-08'
+  start: '10:30'
+  end: '12:00'
+  title: Project Planning
+  description: Choose one task your partner needs to complete. Sketch the simplest way to support it, divide the work, and
+    decide how you’ll test the first prototype.
+- date: '2027-01-11'
+  start: '11:00'
+  end: '12:00'
+  title: Server
+  description: Trace a request from a browser to a server and back. Identify which parts of your project run on your computer
+    and what needs to be available for a partner to use it.
+- date: '2027-01-13'
+  start: 09:00
+  end: '11:00'
+  title: Partner Feedback Session
+  description: Show your prototype to your partner. Watch them try a real task and note where they hesitate, what works, and
+    what is still missing.
+- date: '2027-01-13'
+  start: '11:15'
+  end: '14:30'
+  title: 'Assignment: Interview Round 2'
+  description: Follow up with your partner about the prototype. Ask for specific examples, compare the answers with your initial
+    assumptions, and decide which revisions matter most.
+- date: '2027-01-15'
+  start: 09:00
+  end: '12:00'
+  title: Final Demos
+  description: Demonstrate your tool to partners and invited guests. Walk through a real use case, explain the tool’s limits,
+    and hand over the project and its documentation.
