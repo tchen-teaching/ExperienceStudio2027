@@ -16,9 +16,7 @@
         <a class="course" href="../../index.html">$course <em>$subtitle</em><span class="term">$term</span></a>
         <h1>$title</h1>
       </div>
-      <aside class="notes">
-        $notes
-      </aside>
+      $notes
     </section>
     $content
   </div>

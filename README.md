@@ -26,6 +26,12 @@ uv run build.py
 
 Alternatively, run `python build.py` in an environment with Markdown and PyYAML installed. The pinned versions are listed at the top of the script. The generated HTML and schedule.js belong in the repository so the deployed site needs no Python or build step.
 
+## Public course site
+
+The student site at https://courses.chen.pw/experience2027/ is published manually from the `experience2027/` folder in `tchen-teaching/website`. Pushing this private repository does not change the live site.
+
+Run `uv run build.py --public-dir PATH` with a new or empty directory to export the public files. This build excludes speaker notes, Markdown sources and development files. Include any new student assets in the public asset list in `build.py`. Review the export before updating the website repository.
+
 ## Calendar and handouts
 
 Each lab or discussion has its own folder. Create `labs/agent-review/index.md` to build `labs/agent-review/index.html`. Keep images and other files alongside the Markdown. Here is an example using the open Thursday morning.

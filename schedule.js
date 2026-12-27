@@ -24,7 +24,7 @@ const activities = [
     4,
     "11:00",
     "12:00",
-    "Project Intros (Diane)",
+    "Project Intros",
     ""
   ],
   [
