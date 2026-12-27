@@ -28,9 +28,11 @@ Alternatively, run `python build.py` in an environment with Markdown and PyYAML 
 
 ## Public course site
 
-The student site at https://courses.chen.pw/experience2027/ is published manually from the `experience2027/` folder in `tchen-teaching/website`. Pushing this private repository does not change the live site.
+GitHub Pages serves https://courses.chen.pw/ExperienceStudio2027/ directly from the root of this repository’s `main` branch. After editing Markdown, run `uv run build.py`, commit the source and generated files, then push to `main`. All tracked files, including speaker notes, are public.
 
-Run `uv run build.py --public-dir PATH` with a new or empty directory to export the public files. This build excludes speaker notes, Markdown sources and development files. Include any new student assets in the public asset list in `build.py`. Review the export before updating the website repository.
+The courses index lives in `tchen-teaching/tchen-teaching.github.io`. It links here and needs no update when you change course content.
+
+For a separate copy without speaker notes or Markdown sources, run `uv run build.py --public-dir PATH` with a new or empty directory. This optional export is independent of GitHub Pages.
 
 ## Calendar and handouts
 
