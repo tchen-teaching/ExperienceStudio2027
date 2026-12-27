@@ -1,43 +1,86 @@
 ---
-title: Probability and Next Tokens
+title: Next Token Lab
 direct: true
 slides: next-token
 sessions:
 - date: '2027-01-05'
-  start: 09:30
+  start: '10:00'
   end: '10:45'
-  description: Given the beginning of a sentence, what might come next? Compare predictions with your classmates, then see
-    how sampling one token at a time can lead to very different endings.
 ---
 
-Yesterday you compared summaries with the original article. Today you’ll check what a swap shop volunteer can safely tell a shopper from a short intake note.
+<a class="lab-download" href="qwen.ipynb" download>Download the Qwen notebook ↓</a>
 
-> Item A1 · 台灯 / desk lamp. USB cable included. Picked up from a dorm. Volunteer hasn’t plugged it in.
+## 0. Set up · 10 min
 
-## 1. Predict the next words · 10 min
+Work in pairs. Open `qwen.ipynb` in JupyterLab on your laptop. Use a Python 3.11 or 3.12 kernel. Run each cell with Shift + Enter. The first time you load Qwen, it downloads about 1 GB. No API key is needed.
 
-Complete “This lamp is …” three different ways. Which continuation feels most likely? Which can you defend from the note? A language model chooses among possible next tokens (pieces of text), then uses the result to predict the next one. How might a plausible first choice steer the rest of the sentence?
+If you have [uv](https://docs.astral.sh/uv/) and need JupyterLab, open a terminal in the folder with the notebook and run this command. Leave the terminal open.
 
-## 2. Run three trials · 20 min
+`uv run --no-project --python 3.12 --with jupyterlab --with "torch>=2.6" --with "transformers>=4.51,<6" jupyter lab qwen.ipynb`
 
-Start a fresh chat each time. Use the same model, note and request. Save all three answers, even if they’re identical.
+While you wait, guess how many tokens each example below will take. Put a vertical line where you think each token ends. Use ␣ for a space.
 
-> Write a two-sentence swap shop listing for a student shopper using this intake note.
+## 1. Tokens · 15 min
 
-Underline each factual claim. Mark it supported, contradicted or unknown. Decide in advance what counts as claiming the lamp works. How many of your three listings made that claim?
+| Text | Your guess | Qwen’s tokens |
+| --- | --- | --- |
+| Shanghai | | |
+| ␣Shanghai | | |
+| I study in Shanghai. | | |
+| 我在上海学习。 | | |
 
-## 3. Change one instruction · 20 min
+Change one thing about a sentence. Can you change the number of tokens without changing the number of words? Write down both versions.
+{: .answer .long}
 
-Add one sentence to the request to address a problem you observed. Repeat with the same lamp. Now try both versions on a new item.
+## 2. What comes next? · 15 min
 
-> Item A3 · Folding chair. Blue fabric. One hinge squeaks. No weight rating recorded.
+Guess the single most likely next token before running each prompt. For the second one, leave the space after “is”. Treat Freedonia as a made-up country.
 
-Swap listings with another pair. Can they identify the revised request from the results? What did you hold fixed in each comparison?
+| Prompt | Your guess | Top token | Probability |
+| --- | --- | --- | --- |
+| The capital of France is | | | |
+| The capital of France is␣ | | | |
+| The capital of Freedonia is | | | |
 
-## 4. Compare results · 15 min
+Which distribution is most peaked? Is the top token right? Why do you think the probabilities are different?
+{: .answer .long}
 
-Pool the original lamp trials. Report the count and total. Discuss why that fraction might change with a new prompt or model. If nobody invented a detail, consider whether “ready to plug in and use” would be justified.
+## 3. Your own pairs · 5 min {.worksheet-page}
 
-## What to bring back · 10 min
+Choose a partial sentence stating a fact from some domain you are interested in. For example, “The largest mammal is the”. Now replace the subject with something nonsensical or that doesn’t exist. For example, “The largest reptavian is the”. Try a second pair if you have time.
 
-Choose one marked-up listing. Write a rule for the volunteer and explain in plain language why a common continuation can still be false.
+| Beginning of the sentence | Top token | Probability |
+| --- | --- | --- |
+| 1a. | | |
+| 1b. | | |
+| 2a. | | |
+| 2b. | | |
+
+What is the general outcome? Are there patterns you noticed? Anything unexpected?
+{: .answer}
+
+## 4. Predict, sample, append, repeat · Optional
+
+Choose one of your prompts. Run the prompt cell once, then run the sampling cell three times. Write down the text **before** each step. Include the spaces.
+
+| Text so far | Most likely | Sampled | P(sampled) |
+| --- | --- | --- | --- |
+| 1. | | | |
+| 2. | | | |
+| 3. | | | |
+
+If you ran the prompt cell again before every step, what would you be sampling?
+{: .answer}
+
+## 5. Temperature · Optional
+
+Draw 100 first tokens at each temperature for “My favorite number is”. Count how many distinct tokens you get. Repeat the experiment.
+
+| Temperature | Distinct, run 1 | Distinct, run 2 | Top token, predicted % vs. observed % |
+| --- | --- | --- | --- |
+| 0.5 | | | |
+| 1.0 | | | |
+| 1.5 | | | |
+
+What was the most common first token? Did that tell you Qwen’s favorite number? Explain what you’d need to do next.
+{: .answer}

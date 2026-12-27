@@ -48,17 +48,17 @@ Write the task here.
 Share one example that passed and one that failed.
 ```
 
-Set the top-level `title` once. The calendar, popup, lab index and handout all use it. Each entry under `sessions` supplies the Shanghai date, times and popup description. For a multi-block lab, add another entry to the same list. An optional `topic` distinguishes the blocks under the shared title. Lab numbers follow the first session chronologically. Use plain text in metadata and Markdown in the body. The template adds the course’s AI-use reminder.
+Set the top-level `title` once. The calendar, popup, lab index and handout all use it. Each entry under `sessions` supplies the Shanghai date, times and optional popup description. For a multi-block lab, add another entry to the same list. An optional `topic` distinguishes the blocks under the shared title. Lab numbers follow the first session chronologically. Use plain text in metadata and Markdown in the body. The template adds the course’s AI-use reminder.
 
 Set `direct: true` at the top level to link every calendar block straight to the handout. Omit it or set `direct: false` to show the description popup first.
 
 Use `kind: discussion` (as in `labs/introductions/index.md`) or `kind: activity` for an unnumbered page.
 
-Edit `events.yml` for meetings without handouts. The grid covers weekday mornings January 4–15. A session ending after noon shows its full time and a continuation arrow. The build checks for overlaps and invalid dates or times.
+Edit `events.yml` for meetings without handouts. Use `assignment: true` for the row below noon. Assignments require a date and title and can omit both times. The grid covers weekday mornings January 4–15. A session ending after noon shows its full time and a continuation arrow. The build checks for overlaps and invalid dates or times.
 
 ## Lecture slides
 
-Each `lectures/*/index.md` file builds to a Reveal.js presentation at the matching HTML address. Run the same build command as for the handouts. Set `slides: next-token` in a handout’s front matter to link that deck from the handout and lab index.
+Each `lectures/*/index.md` file builds to a Reveal.js presentation at the matching HTML address. Run the same build command as for the handouts. Add a `sessions` list to the lecture front matter with the date, start and end fields used by handouts. Each lecture session links directly to its deck on the calendar. Set `slides: next-token` in a handout’s front matter to link that deck from the handout and lab index.
 
 Start a new deck by copying `templates/lecture.md` to `lectures/my-topic/index.md`. Use lowercase folder names with hyphens. The title and optional opening notes generate the cover. Separate slides with a line containing only `---`. A line containing `Note:` starts the speaker notes for that slide. Notes are included in the HTML, so anyone with the deck can read them.
 

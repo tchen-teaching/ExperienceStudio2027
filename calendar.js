@@ -15,22 +15,32 @@ function clock(time, suffix = true) {
     (suffix ? (+h < 12 ? ' am' : ' pm') : '');
 }
 
-function eventButton([date, start, end, title, description, lab, topic, direct], weekday) {
-  const button = document.createElement(direct ? 'a' : 'button');
-  const duration = minutes(end) - minutes(start);
-  const range = clock(start, minutes(start) < 720 && minutes(end) >= 720) + ' – ' + clock(end);
+function eventButton([date, start, end, title, description, lab, topic, direct], weekday, assignment = false) {
+  const hasDetails = description || lab;
+  const button = document.createElement(direct ? 'a' : hasDetails ? 'button' : 'div');
+  const duration = start ? minutes(end) - minutes(start) : 0;
+  const range = start ? clock(start, minutes(start) < 720 && minutes(end) >= 720) + ' – ' + clock(end) : '';
   button.className = 'event';
-  button.style.setProperty('--start', (minutes(start) - 540) / 60);
-  button.style.setProperty('--length', (Math.min(minutes(end), 720) - minutes(start)) / 60);
-  if (duration <= 30) button.classList.add('short');
-  if (minutes(end) > 720) button.classList.add('continues');
+  if (assignment) {
+    button.classList.add('assignment');
+  } else {
+    button.style.setProperty('--start', (minutes(start) - 540) / 60);
+    button.style.setProperty('--length', (Math.min(minutes(end), 735) - minutes(start)) / 60);
+    if (duration <= 30) button.classList.add('short');
+    if (minutes(end) > 735) button.classList.add('continues');
+  }
   const topicLabel = topic ? ' · ' + topic : '';
-  button.setAttribute('aria-label', title + topicLabel + ', ' + weekday + ', January ' + date + ', ' + range);
+  const day = weekday + ', January ' + date;
+  button.setAttribute('aria-label', (assignment ? 'Assignment, ' : '') + title + topicLabel + ', ' + day + (range ? ', ' + range : ''));
   const label = document.createElement('b');
-  label.textContent = title;
+  title.split('/').forEach((part, i) => {
+    if (i) label.append('/', document.createElement('wbr'));
+    label.append(part);
+  });
   const time = document.createElement('span');
   time.textContent = range;
-  button.append(label, time);
+  button.append(label);
+  if (range) button.append(time);
   if (topic) {
     const part = document.createElement('span');
     part.className = 'topic';
@@ -41,10 +51,11 @@ function eventButton([date, start, end, title, description, lab, topic, direct],
     button.href = lab;
     return button;
   }
+  if (!hasDetails) return button;
   button.setAttribute('aria-haspopup', 'dialog');
   button.onclick = () => {
     dialog.querySelector('#activity').textContent = title;
-    dialog.querySelector('#when').textContent = weekday + ', January ' + date + ' · ' + range + ' (Shanghai)';
+    dialog.querySelector('#when').textContent = day + (range ? ' · ' + range + ' (Shanghai)' : '');
     const details = dialog.querySelector('#details');
     details.textContent = [topic, description].filter(Boolean).join(' — ');
     details.hidden = !details.textContent;
@@ -62,16 +73,25 @@ for (const monday of [4, 11]) {
   week.setAttribute('aria-label', `January ${monday}–${monday + 4}`);
   week.innerHTML = `
     <div class="grid">
-      <div class="hours" aria-hidden="true"><span>9 am</span><span>10 am</span><span>11 am</span><span>12 pm</span></div>
+      <div class="axis"><div class="hours" aria-hidden="true"><span>9 am</span><span>10 am</span><span>11 am</span><span>12 pm</span></div><div class="assignment-label">Assignments</div></div>
     </div>`;
+  const weekEvents = activities.filter(([date]) => date >= monday && date < monday + 5);
+  const lastEnd = Math.max(720, ...weekEvents.map(item => minutes(item[2])));
+  week.style.setProperty('--grid-hours', (Math.min(lastEnd, 735) - 540) / 60);
   weekdays.forEach((name, i) => {
     const date = monday + i;
     const day = document.createElement('div');
     day.className = 'day';
     day.innerHTML = `<h3>${name} <span>${date}</span></h3><div class="slots"></div>`;
-    const events = activities.filter(item => item[0] === date);
+    const events = weekEvents.filter(item => item[0] === date);
     for (const item of events) day.lastChild.append(eventButton(item, name));
-    if (!events.length) day.lastChild.innerHTML = '<small>No scheduled activities</small>';
+    const tasks = document.createElement('div');
+    tasks.className = 'day-assignments';
+    for (const item of assignments.filter(item => item[0] === date)) {
+      tasks.append(eventButton(item, name, true));
+    }
+    if (!events.length && !tasks.childElementCount) day.lastChild.innerHTML = '<small>No scheduled activities</small>';
+    day.append(tasks);
     week.querySelector('.grid').append(day);
   });
   document.querySelector('#weeks').append(week);

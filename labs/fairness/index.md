@@ -1,19 +1,15 @@
 ---
-title: Alignment, Bias and Fairness
+title: Alignment, Bias and Fairness Lab
 direct: true
 sessions:
 - date: '2027-01-11'
   start: 09:00
   end: '10:00'
   topic: Alignment
-  description: How do we get a model to follow human intentions? Compare the literal wording of a request with what the person
-    making it actually needs.
 - date: '2027-01-11'
   start: '10:00'
   end: '11:00'
   topic: Bias / Fairness
-  description: Consider two people using the same AI tool. Where could differences in language, background, or representation
-    in training data lead to unequal results?
 ---
 
 Choose one decision your project helps someone make. If your prototype is still on paper, use the [practice catalog](catalog.html) and the decision to show or hide a listing.

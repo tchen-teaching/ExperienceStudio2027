@@ -99,11 +99,11 @@ body { background: white }
   font: 28px/1.4 Menlo, Consolas, monospace;
 }
 .prediction-flow strong { font-weight: inherit; display: inline-block; position: relative; z-index: 1 }
-.prediction-flow .model {
+:is(.prediction-flow, .turn-diagram) .model {
   position: relative; background: var(--ink); color: white; text-align: center;
   font: 900 52px/164px Lato; box-shadow: -6px 6px var(--blue);
 }
-.prediction-flow .model::before, .prediction-flow .model::after {
+:is(.prediction-flow, .turn-diagram) .model::before, :is(.prediction-flow, .turn-diagram) .model::after {
   content: '→'; position: absolute; top: 50%; transform: translateY(-50%);
   color: var(--blue); font: 48px Lato;
 }
@@ -134,8 +134,17 @@ body { background: white }
 }
 .page code { font: .82em Menlo, Consolas, monospace }
 .page pre code { font: inherit }
-.page .transcript pre { font-size: 26px; min-height: 316px }
-.transcript .actions { margin-top: 22px }
+.transcript {
+  display: grid; grid-template-columns: 438px 626px;
+  grid-template-rows: auto 372px; gap: 24px 32px;
+}
+.reveal .transcript h2 { font-size: 43px }
+.transcript .lesson-chat {
+  position: static; transform: none; width: 100%; height: 100%;
+  padding: 22px; font-size: 23px; gap: 22px;
+}
+.transcript .lesson-chat .questioner { width: auto }
+.page .transcript pre { font-size: 22px; line-height: 1.6 }
 .transcript [hidden] { display: none }
 .split .page:has(.wide) { padding-right: 680px }
 .split .page > p.wide { width: 550px }
@@ -143,50 +152,85 @@ body { background: white }
 .figure .wide img { max-height: 448px }
 
 /* Context and memory demonstrations */
-.split .page:has(.lesson-chat, .position-demo) { padding-right: 680px }
-.split .page:has(.window-demo) { padding-right: 614px }
-.lesson-chat, .window-demo, .position-demo {
+.split .page:has(.lesson-chat) { padding-right: 680px }
+.lesson-chat {
   position: absolute; right: 92px; width: 540px; top: 50%; transform: translateY(-50%);
   font: 26px/1.35 Lato, sans-serif;
 }
-.lesson-chat { display: flex; flex-direction: column; gap: 22px }
-.lesson-chat > div { width: 88% }
+.lesson-chat {
+  display: flex; flex-direction: column; gap: 12px;
+  box-sizing: border-box; width: 510px; height: 524px; padding: 24px 24px 12px;
+  border: 2px solid #c5d1e8; border-radius: 18px; background: white;
+  box-shadow: 0 10px 30px #162b5810;
+  color: #1d2026; font: 20px/1.3 Lato, sans-serif;
+}
 .lesson-chat .questioner {
-  align-self: flex-end; box-sizing: border-box; padding: 16px 22px;
-  background: var(--tint); border-radius: 22px 22px 0 22px;
+  align-self: flex-end; box-sizing: border-box; width: 89%;
+  padding: 10px 16px; background: var(--tint); border-radius: 18px;
 }
-.turn-diagram { display: grid; gap: 38px; font: 700 26px Lato }
-.turn-diagram div { display: flex; gap: 8px; align-items: center }
-.turn-diagram b { width: 100px }
-.turn-diagram :is(span, em, i) {
-  width: 108px; text-align: center; line-height: 72px; background: var(--tint); font-style: normal;
+.lesson-chat .composer {
+  margin-top: auto; display: flex; align-items: center; gap: 10px;
+  border: 1px solid #d9dce1; border-radius: 32px; padding: 9px 10px 9px 16px;
+  box-shadow: 0 3px 12px #162b5810; font-size: 18px;
 }
-.turn-diagram span:first-of-type { background: #f7dae0 }
+.composer .draft { flex: 1 }
+.composer .draft:empty::before { content: 'Ask anything'; color: #757981 }
+.composer svg { width: 25px; height: 25px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.composer .send { width: 32px; height: 32px; border-radius: 50%; background: #1d2026; color: white; display: grid; place-items: center }
+.lesson-chat .chat-playback {
+  align-self: center; border: 0; background: transparent; cursor: pointer;
+  padding: 6px 14px; font: 700 19px Lato; color: #54617a;
+}
+.lesson-chat .chat-playback:hover { color: var(--red) }
+.lesson-chat .typing::after {
+  content: ''; display: inline-block; height: 1em; border-right: 2px solid;
+  margin-left: 2px; vertical-align: -.12em; animation: caret .8s steps(2) infinite;
+}
+.lesson-chat .thinking { display: flex; gap: 6px; padding: 11px 0 }
+.lesson-chat .thinking i {
+  width: 9px; height: 9px; border-radius: 50%; background: #54617a;
+  animation: thinking .85s ease-in-out infinite alternate;
+}
+.lesson-chat .thinking i:nth-child(2) { animation-delay: .18s }
+.lesson-chat .thinking i:nth-child(3) { animation-delay: .36s }
+.lesson-chat.paused .thinking i, .lesson-chat.paused .typing::after { animation-play-state: paused }
+@keyframes thinking { from { opacity: .25 } to { opacity: 1; transform: translateY(-4px) } }
+@keyframes caret { 50% { opacity: 0 } }
+@media print { .lesson-chat .composer, .lesson-chat .chat-playback { display: none } }
+.turn-diagram { display: grid; gap: 40px; font: 700 24px Lato }
+.turn-diagram > div { display: flex; align-items: center }
+.turn-diagram b { width: 98px }
+.turn-context {
+  position: relative; display: flex; gap: 6px; padding: 16px 10px 10px;
+  border: 2px solid var(--blue);
+}
+.turn-context::before {
+  content: 'Context'; position: absolute; top: -15px; left: 12px;
+  padding: 0 7px; background: white; font: 700 21px Lato;
+}
+.turn-diagram :is(span, em) {
+  width: 96px; text-align: center; line-height: 58px; background: var(--tint); font-style: normal;
+}
+.turn-context span:first-child { background: #f7dae0 }
 .turn-diagram em { background: #d7eae5 }
-.turn-diagram i { position: relative; margin-inline: 34px; color: white; background: var(--ink) }
-.turn-diagram i::before, .turn-diagram i::after { content: '→'; color: var(--blue); position: absolute }
-.turn-diagram i::before { right: calc(100% + 8px) }
-.turn-diagram i::after { left: calc(100% + 8px) }
-.window-demo { width: 480px; font-size: 30px; font-variant-numeric: tabular-nums }
-#percent-used { display: block; font: 900 90px/1.15 Lato; color: var(--red) }
-#remaining { font-weight: 700 }
-.window-demo button { margin-top: 24px; background: var(--tint); font: 700 24px Lato; border: 0; padding: 10px 24px; color: inherit; cursor: pointer }
-.window-demo input, .position-demo input {
-  appearance: none; display: block; width: 100%; height: 16px; cursor: pointer; margin: 24px 0;
-  background: linear-gradient(to right, var(--blue) var(--filled), var(--tint) var(--filled));
+.turn-diagram .model {
+  width: 124px; margin-inline: 65px; font: 900 36px/84px Lato;
+  box-shadow: -5px 5px var(--blue);
 }
-:is(.window-demo,.position-demo) input::-webkit-slider-thumb {
-  appearance: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ink);
+.turn-diagram .model::before { right: calc(100% + 14px) }
+.turn-diagram .model::after { left: calc(100% + 14px) }
+.page:has(.context-budget) { gap: 20px }
+.page:has(.context-budget) > p { font-size: 35px }
+.context-budget {
+  display: grid; grid-template-columns: 530px 1fr; gap: 66px; margin-top: 18px;
+  font: 27px/1.3 Lato, sans-serif; font-variant-numeric: tabular-nums;
 }
-:is(.window-demo,.position-demo) input::-moz-range-thumb {
-  width: 30px; height: 30px; border: none; border-radius: 50%; background: var(--ink);
+.token-dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 8px; margin: 18px 0 }
+.token-dots i, .token-key > div::before {
+  content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--dot);
 }
-.position-demo { text-align: center; font-weight: 700 }
-.position-demo svg { width: 100%; font: 23px Lato; fill: var(--ink) }
-.position-demo input { margin: 16px auto; width: 530px; height: 8px }
-.position-demo input::-webkit-slider-thumb { background: var(--red) }
-.position-demo input::-moz-range-thumb { background: var(--red) }
-.zoom-chart { display: block; margin: auto; background: none; border: 0; cursor: zoom-in; padding: 0 }
-.chart-viewer { padding: 0; border: 0; cursor: zoom-out }
-.chart-viewer::backdrop { background: #162b58dd }
-.chart-viewer img { display: block; max-width: 94vw; max-height: 94vh; object-fit: contain }
+.dot-caption { font-size: 23px }
+.token-key { display: grid; align-content: center; gap: 17px }
+.token-key > div { display: flex; align-items: center; gap: 14px }
+.token-key span { margin-left: auto; font-weight: 700 }
+.token-key > div:last-child { border-top: 2px solid #d3dcec; padding-top: 16px }

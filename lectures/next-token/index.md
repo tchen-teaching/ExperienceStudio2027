@@ -1,5 +1,9 @@
 ---
 title: Probability and Next Tokens
+sessions:
+- date: '2027-01-05'
+  start: '09:30'
+  end: '10:00'
 opening: |
   **0–1 min**
 

@@ -19,7 +19,7 @@ body {
   --red: #d32f4e;
   --line: #dce2ee;
   --muted: #54617a;
-  --hour: 94px;
+  --hour: 104px;
   --heading: 44px;
   margin: 0;
   color: var(--ink);
@@ -75,12 +75,20 @@ button { cursor: pointer; font: inherit; border: 0; color: inherit; background: 
 .views button[aria-pressed=true] { color: var(--ink); background: var(--tint) }
 .views button:focus-visible { outline-offset: -3px }
 #weeks section + section { margin-top: 22px }
-.grid { display: grid; grid-template-columns: 56px repeat(5,minmax(0,1fr)) }
+.grid { display: grid; grid-template-columns: 92px repeat(5,minmax(0,1fr)) }
 .hours { margin-top: var(--heading); height: calc(var(--hour)*3); display: flex; flex-direction: column; justify-content: space-between; text-align: right; padding-right: 12px; font-size: 13px; line-height: 0; color: var(--muted) }
+.day { display: flex; flex-direction: column; min-width: 0 }
+.assignment-label { padding: calc(27px + (var(--grid-hours) - 3) * var(--hour)) 12px 0 0; text-align: right; color: var(--muted); font-size: 13px }
+.day-assignments { display: grid; gap: 4px; flex: 1; min-height: 60px; margin-top: 12px; padding: 4px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line) }
+.day:last-child .day-assignments { border-right: 1px solid var(--line) }
+.day-assignments .assignment {
+  position: static; width: 100%; height: auto; justify-content: center;
+  border-left-color: var(--red); background: #fcebf0; --hover: #f9d6e0;
+}
 .day h3 { text-align: center; line-height: var(--heading); font-size: 14px; font-weight: 700 }
 .day h3 span { margin-left: 3px; color: var(--red); font-weight: 700 }
 .slots {
-  position: relative; height: calc(3 * var(--hour));
+  position: relative; height: calc(var(--grid-hours) * var(--hour));
   background: linear-gradient(var(--line) 1px,transparent 1px) 0 0 / 100% var(--hour);
   border-left: 1px solid var(--line); box-shadow: 0 1px var(--line);
 }
@@ -93,16 +101,16 @@ small { display: none }
   padding: 9px 10px; border-left: 3px solid var(--blue); border-radius: 0;
   background: var(--tint); color: var(--ink); text-align: left; font-size: 14px; line-height: 1.25;
 }
-.event b { text-wrap: balance; font-weight: 700 }
+.event b { overflow-wrap: anywhere; text-wrap: balance; font-weight: 700 }
 .event span { font-size: 13px; white-space: nowrap; color: var(--ink) }
 .short { flex-direction: row; align-items: center; justify-content: space-between }
 .short span { font-size: 12px }
-.event:is(:hover, :focus-visible) { background: var(--hover); text-decoration: none }
+:is(a, button).event:is(:hover, :focus-visible) { background: var(--hover); text-decoration: none }
 @media (prefers-reduced-motion: no-preference) {
   .event { transition: background-color 140ms ease }
 }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 1px }
-.event.continues { height: calc(var(--length)*var(--hour) + 17px) }
+
 .continues span::after { content: ' ↓' }
 footer.row { justify-content: flex-start; margin-block: 66px 30px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); flex-wrap: wrap; gap: 12px 28px }
 footer nav { margin-left: auto }
@@ -116,9 +124,9 @@ dialog h2 { font-size: 24px }
 dialog p { margin-top: 18px }
 #lab-link:not([hidden]) { display: inline-block; margin-top: 20px; color: var(--red); font-weight: 700 }
 @media(max-width:1260px) {
-  body { --hour: 104px }
+  body { --hour: 122px }
   .event { font-size: 14px; padding: 6px }
-  .short { flex-direction: column; align-items: flex-start; gap: 0; justify-content: center }
+  .short { line-height: 1.12; padding-block: 4px; flex-direction: column; align-items: flex-start; gap: 0; justify-content: center }
 }
 
 @media(max-width:950px) {
@@ -153,7 +161,10 @@ dialog p { margin-top: 18px }
 
 .list {
   .grid { display: block }
-  .hours { display: none }
+  .axis, .day-assignments:empty { display: none }
+  .day .day-assignments { padding: 0; margin-top: 4px; min-height: 0; border: 0 }
+  .day-assignments:not(:empty)::before { content: 'Assignments'; font-size: 13px; color: var(--muted); margin-top: 6px }
+  .day-assignments .assignment { justify-content: space-between }
   .slots, .day:last-child .slots { display: grid; gap: 4px; height: auto; background: none; border: none; box-shadow: none }
   .event, .event.continues { position: static; width: 100%; height: auto; flex-direction: row; justify-content: space-between; align-items: center; padding: 13px 12px; gap: 10px; font-size: 15px }
   .event span { font-size: 13px }

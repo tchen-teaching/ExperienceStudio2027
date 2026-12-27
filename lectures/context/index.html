@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Context and Memory · AI Thinking</title>
+  <title>The Context Window · AI Thinking</title>
   <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
   <link rel="stylesheet" href="../../lecture.css">
 </head>
@@ -15,7 +15,7 @@
       <div class="page">
         <a class="brand" href="https://shanghai.nyu.edu/"><img src="../../nyush.svg" alt="NYU Shanghai"></a>
         <a class="course" href="../../index.html">AI Thinking <em>from user to builder</em><span class="term">J-Term 2027</span></a>
-        <h1>Context and Memory</h1>
+        <h1>The Context Window</h1>
       </div>
       <aside class="notes">
         <p><strong>30 minutes</strong></p>
@@ -23,7 +23,7 @@
 <p><strong>Sources</strong></p>
 <ul>
 <li>5M, slides 2–7 and 10–16.</li>
-<li>6M, slides 6–17.</li>
+<li>6M, slides 6–9 and 17.</li>
 </ul>
       </aside>
     </section>
@@ -60,9 +60,9 @@ You can ask questions, chat with it, etc.</p>
 <p>Given a base model, how do we get the chat assistant?</p>
 <div class="lesson-chat">
   <div class="questioner">Can you help me figure out dinner tonight? I only want to use what’s in my fridge.</div>
-  <div class="fragment">Absolutely! Tell me what you have, and I’ll come up with a few ideas.</div>
-  <div class="fragment questioner">I have chicken thighs, broccoli, carrots, garlic, and a lime, plus all my pantry staples.</div>
-  <div class="fragment">Perfect! You’ve got everything you need for a flavorful Garlic Lime Chicken Stir‑Fry.</div>
+  <div>Absolutely! Tell me what you have, and I’ll come up with a few ideas.</div>
+  <div class="questioner">I have chicken thighs, broccoli, carrots, garlic, and a lime, plus all my pantry staples.</div>
+  <div>Perfect! You’ve got everything you need for a flavorful Garlic Lime Chicken Stir‑Fry.</div>
 </div></div><aside class="notes"><p><strong>4–5 min</strong></p>
 <ul>
 <li>Some of this is formatting. The app handles text or speech input and displays the replies.</li>
@@ -70,7 +70,7 @@ You can ask questions, chat with it, etc.</p>
 </ul>
 <p><strong>Source</strong></p>
 <ul>
-<li>5M, slide 10. Shortened from the original chat. Press Space for each message.</li>
+<li>5M, slide 10. Shortened from the original chat. The exchange plays automatically. Use the control beneath the chat to pause or replay it.</li>
 </ul></aside></section>
 <section class="standard"><div class="page"><h2>The assistant is a document</h2>
 <p>What the model sees when you type into a chat window (Qwen2.5)</p>
@@ -100,10 +100,9 @@ What is the capital of France?&lt;|im_end|&gt;
 <ul>
 <li>5M, slides 12–13.</li>
 </ul></aside></section>
-<section class="standard"><div class="page"><h2>What does fine-tuning teach?</h2>
-<p>For a chat assistant, we can use transcripts in the chat format with an ideal assistant reply.</p>
-<p>How long should the answer be? How should it be formatted? When should the assistant refuse?</p>
-<p class="fragment">What if every reply in the fine-tuning data is confident and complete?</p></div><aside class="notes"><p><strong>10–11 min</strong></p>
+<section class="standard"><div class="page"><h2>Fine-tuning for instruct</h2>
+<p>For a chat assistant, we can use transcripts in the chat format with an ideal assistant reply to <strong>fine-tune</strong> the model.</p>
+<p class="fragment">This calibrates things like: How long should the answer be? How should it be formatted? When should the assistant refuse?</p></div><aside class="notes"><p><strong>10–11 min</strong></p>
 <ul>
 <li>In the example from 5M, the training loss is computed on the assistant’s tokens.</li>
 <li>The model may learn to give confident, complete replies even when it doesn’t “know”. Ask what an example of a good uncertain reply would look like.</li>
@@ -113,7 +112,7 @@ What is the capital of France?&lt;|im_end|&gt;
 <li>5M, slides 13–14.</li>
 </ul></aside></section>
 <section class="standard"><div class="page"><h2>The system prompt</h2>
-<p>Many chatbots and other tools start with a “system prompt”.</p>
+<p>In addition to changing the model itself, we can append on a “system prompt” that primes the model with relevant knowledge and instructions.</p>
 <p>This is some text at the beginning of the context window that sets persona, tone, rules, and often knowledge (today’s date, the user’s name, which tools exist).</p>
 <p><a href="https://docs.anthropic.com/en/release-notes/system-prompts">Claude’s system prompts</a></p></div><aside class="notes"><p><strong>11–13 min</strong></p>
 <ul>
@@ -125,22 +124,23 @@ What is the capital of France?&lt;|im_end|&gt;
 <ul>
 <li>5M, slides 15–17.</li>
 </ul></aside></section>
-<section class="standard"><div class="page"><h2>What the model actually reads</h2>
-<div class="transcript">
+<section class="standard"><div class="page"><div class="transcript">
+  <h2>What the user sees</h2>
+  <h2>What the model sees</h2>
+  <div class="lesson-chat" id="user-view"></div>
 <pre><code>&lt;|im_start|&gt;system
 You are a helpful assistant.&lt;|im_end|&gt;
-<span id="turn-one">&lt;|im_start|&gt;user
-What is the capital of France?&lt;|im_end|&gt;
+<span class="fragment">&lt;|im_start|&gt;user
+<span data-speaker="user">What is the capital of France?</span>&lt;|im_end|&gt;
 &lt;|im_start|&gt;assistant
-The capital of France is Paris.&lt;|im_end|&gt;
-</span>&lt;|im_start|&gt;user
-And <strong>its</strong> population?&lt;|im_end|&gt;
-&lt;|im_start|&gt;assistant</code></pre>
-<div class="actions"><button id="toggle-history" aria-controls="turn-one" aria-expanded="true">Hide first turn</button></div>
+</span><span class="fragment"><span data-speaker="assistant">The capital of France is Paris.</span>&lt;|im_end|&gt;
+</span><span class="fragment">&lt;|im_start|&gt;user
+<span data-speaker="user">And its population?</span>&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant</span></code></pre>
 </div></div><aside class="notes"><p><strong>15–17 min</strong></p>
 <ul>
-<li>The chat template from a few slides ago. One long document. Ask what “its” refers to.</li>
-<li>Hide the first turn. What does the model have to work with now? Bring the first turn back. Could the user still mean France instead of Paris?</li>
+<li>Advance once for the question, once for the reply and once for the follow-up. Ask what “its” refers to.</li>
+<li>What would “its” mean without the first exchange? Could the user still mean France instead of Paris?</li>
 </ul>
 <p><strong>Source</strong></p>
 <ul>
@@ -148,12 +148,12 @@ And <strong>its</strong> population?&lt;|im_end|&gt;
 </ul></aside></section>
 <section class="figure"><div class="page"><h2>The model is stateless</h2>
 <div class="turn-diagram" aria-label="Inputs and outputs for three consecutive calls">
-  <div><b>Turn 1</b><span>System</span><span>You 1</span><i>LLM</i><em>Reply 1</em></div>
-  <div class="fragment"><b>Turn 2</b><span>System</span><span>You 1</span><em>Reply 1</em><span>You 2</span><i>LLM</i><em>Reply 2</em></div>
-  <div class="fragment"><b>Turn 3</b><span>System</span><span>You 1</span><em>Reply 1</em><span>You 2</span><em>Reply 2</em><span>You 3</span><i>LLM</i><em>Reply 3</em></div>
+  <div><b>Turn 1</b><div class="turn-context"><span>System</span><span>You 1</span></div><div class="model">LLM</div><em>Reply 1</em></div>
+  <div class="fragment"><b>Turn 2</b><div class="turn-context"><span>System</span><span>You 1</span><em>Reply 1</em><span>You 2</span></div><div class="model">LLM</div><em>Reply 2</em></div>
+  <div class="fragment"><b>Turn 3</b><div class="turn-context"><span>System</span><span>You 1</span><em>Reply 1</em><span>You 2</span><em>Reply 2</em><span>You 3</span></div><div class="model">LLM</div><em>Reply 3</em></div>
 </div>
 
-<p>The chat app includes earlier turns in the next request.</p></div><aside class="notes"><p><strong>17–19 min</strong></p>
+<p>The chat app includes earlier turns in the next request. The model itself doesn't know anything about your interactions.</p></div><aside class="notes"><p><strong>17–18 min</strong></p>
 <ul>
 <li>Trace “you 1” across all three rows. Ask students to find “reply 1” in the third row. Who kept it between calls?</li>
 <li>This shows the logical input. Implementations can cache work for earlier tokens. An app can also omit or summarize old messages.</li>
@@ -162,132 +162,39 @@ And <strong>its</strong> population?&lt;|im_end|&gt;
 <ul>
 <li>6M, slide 8. Press Space to add each turn.</li>
 </ul></aside></section>
-<section class="split"><div class="page"><h2>How big is the window?</h2>
-<p>The <strong>context window</strong> limits how many tokens the model can work with at once.</p>
-<p>In English, roughly 1.3 tokens per word, depending on the model.</p>
-<p>Chinese, code, numbers? Different rates.</p>
-<div class="window-demo">
-  <label for="used-tokens">Context used</label>
-  <output for="used-tokens" id="percent-used"></output>
-  <input id="used-tokens" type="range" min="0" max="200000" value="168600" step="100">
-  <div id="token-usage"></div>
-  <div id="remaining"></div>
-  <button type="button" id="reset-window">Reset</button>
-</div></div><aside class="notes"><p><strong>19–20 min</strong></p>
+<section class="figure"><div class="page"><h2>The context</h2>
+<p>The <strong>context</strong> consists of everything that gets passed into the model.</p>
+<p>Some modern LLMs have context windows of about 1 million tokens.</p>
+<div class="context-budget">
+  <div>
+    <b>Example session · 200,000 tokens</b>
+    <div class="token-dots" aria-hidden="true"></div>
+    <div class="dot-caption">Each dot represents 1,000 tokens.</div>
+  </div>
+  <div class="token-key">
+    <div style="--dot: var(--ink)">System prompt <span>3,000</span></div>
+    <div style="--dot: var(--red)">Project instructions <span>2,000</span></div>
+    <div style="--dot: #9460ae">Tool definitions <span>8,000</span></div>
+    <div style="--dot: #158374">Your messages and replies <span>45,000</span></div>
+    <div style="--dot: var(--blue)">Files and tool results <span>110,000</span></div>
+    <div style="--dot: #d3dcec">Available <span>32,000</span></div>
+  </div>
+</div></div><aside class="notes"><p><strong>18–19 min</strong></p>
 <ul>
-<li>Ask how many tokens will fit if we add a document. Try dragging the slider. Reset returns to the original example with 31,400 tokens left.</li>
-<li>Recall yesterday’s Chinese tokenization example. Why can’t we quote a universal page count?</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>6M, slide 9, context meter values and English rule of thumb.</li>
-</ul></aside></section>
-<section class="standard"><div class="page"><h2>Why is there a limit?</h2>
-<p><strong>Compute.</strong> In full causal attention, each token can attend to every earlier token.</p>
-<p>If we double the number of tokens, roughly how many times as many pairs are there?</p>
-<p class="fragment"><strong>About four times as many.</strong></p>
-<p class="fragment"><strong>Memory.</strong> The model can keep earlier keys and values in a “KV cache” so it doesn’t have to recompute them.</p></div><aside class="notes"><p><strong>20–21 min</strong></p>
-<ul>
-<li>Count earlier-token pairs for a short sequence. The total is n(n−1)/2. Doubling n gives roughly four times the pairs for a full pass.</li>
-<li>The cache grows as we add tokens. Distinguish a cache used to speed up computation from saved memories between chats.</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>6M, slide 10.</li>
-</ul></aside></section>
-<section class="figure"><div class="page"><h2>Does the quality change?</h2>
-<blockquote>
-<p>“Does ChatGPT quietly get worse in long conversations for you too?”</p>
-</blockquote>
-<p><small>Question from a user on r/ChatGPT</small></p>
-<p>How would you test this?</p></div><aside class="notes"><p><strong>21–22 min</strong></p>
-<ul>
-<li>This is a user report. What would we hold fixed? Can we change the length of the input while asking exactly the same question?</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>6M, slide 11. Question from the r/ChatGPT post shown in the original screenshot.</li>
-</ul></aside></section>
-<section class="figure"><div class="page"><h2>Needle in a haystack</h2>
-<p>The standard test: hide one fact in a long text, then ask for it.</p>
-<p class="wide heatmap"><img alt="Needle retrieval results for Claude 2.1 by context length and depth in the text" src="images/needle.png" /></p></div><aside class="notes"><p><strong>22–24 min</strong></p>
-<ul>
-<li>Click the plot to enlarge it. Read a column of the plot. The length stays fixed while the position of the fact changes. Now read a row. Green indicates better retrieval.</li>
-<li>Ask why a question that repeats the exact words in the hidden passage might make the task easier. What if we hide several facts?</li>
-<li>RULER tested harder variants such as tracing and aggregation. Only about half of the models met the authors’ performance criterion at 32K tokens.</li>
+<li>These are rounded example counts for a long coding session. The proportions depend on the conversation, the tools enabled and how much material they return.</li>
+<li>Ask what happens when the assistant reads a long file. The request to read it might take a few tokens. The text returned could take thousands.</li>
 </ul>
 <p><strong>Sources</strong></p>
 <ul>
-<li>6M, slides 12–13. <a href="https://github.com/gkamradt/LLMTest_NeedleInAHaystack">Greg Kamradt, Needle in a Haystack</a>.</li>
-<li><a href="https://arxiv.org/abs/2404.06654">Hsieh et al., RULER, 2024</a>.</li>
-</ul></aside></section>
-<section class="split"><div class="page"><h2>Lost in the middle</h2>
-<p>Give the model 20 documents. One has the answer. Move it around.</p>
-<p>Best at the start, good at the end, worst in the middle.</p>
-<p><small>Illustration of the GPT-3.5 example in Liu et al. (2024)</small></p>
-<div class="position-demo">
-  <svg viewBox="0 0 540 320" role="img" aria-label="Schematic. Accuracy drops toward the middle and rises again near the end.">
-    <text x="18" y="28">Accuracy</text>
-    <path d="M20 48V277H520" stroke="#9aabc7" stroke-width="2" fill="none"/>
-    <path d="M20 212H520" stroke="#54617a" stroke-width="2" stroke-dasharray="7 6"/>
-    <text x="270" y="198" text-anchor="middle">No documents</text>
-    <path id="accuracy-curve" d="M20 56 Q270 420 520 82" fill="none" stroke="#4e81ee" stroke-width="6"/>
-    <path id="doc-guide" stroke="#d32f4e" stroke-width="2"/>
-    <circle id="doc-point" r="10" fill="#d32f4e"/>
-    <text x="20" y="309">First</text><text x="270" y="309" text-anchor="middle">Middle</text><text x="520" y="309" text-anchor="end">Last</text>
-  </svg>
-  <input aria-label="Position of the document with the answer" type="range" id="doc-position" min="1" max="20" value="1">
-  <output for="doc-position"></output>
-</div></div><aside class="notes"><p><strong>24–25 min</strong></p>
-<ul>
-<li>Drag the document from the start to the end. Point to the dashed baseline. In the middle, GPT-3.5 did worse than with no documents at all in this example.</li>
-<li>The curve is schematic. The result depends on the model and task. Ask why including more documents might make the answer harder to find.</li>
-</ul>
-<p><strong>Sources</strong></p>
-<ul>
-<li>6M, slide 14. Redrawn schematic with a qualitative vertical axis.</li>
-<li><a href="https://aclanthology.org/2024.tacl-1.9/">Liu et al., Lost in the Middle, 2024</a>.</li>
-</ul></aside></section>
-<section class="standard"><div class="page"><h2>Harder needles</h2>
-<blockquote>
-<p>Actually, Yuki lives next to the Semper Opera House.</p>
-</blockquote>
-<p>Which character has been to Dresden?</p>
-<p class="fragment">The Semper Opera House is in Dresden.</p>
-<p class="fragment">Real questions rarely repeat the words of the passage that answers them.</p></div><aside class="notes"><p><strong>25–26 min</strong></p>
-<ul>
-<li>Ask what extra knowledge someone needs to connect the question with Yuki. Then reveal the location. How would the task change if the question mentioned the opera house directly?</li>
-<li>In NoLiMa, GPT-4o’s score dropped from 99.3% on short inputs to 69.7% at 32K tokens.</li>
-</ul>
-<p><strong>Sources</strong></p>
-<ul>
-<li>6M, slide 15.</li>
-<li><a href="https://arxiv.org/abs/2502.05167">Modarressi et al., NoLiMa, 2025</a>.</li>
-</ul></aside></section>
-<section class="standard"><div class="page"><h2>Context rot</h2>
-<p>What if we ask the same questions twice?</p>
-<ul>
-<li>Once with about 300 tokens of relevant text.</li>
-<li>Once with about 113,000 tokens of full chat history.</li>
-</ul>
-<p class="fragment">In Chroma’s experiment, every model they tested did better with the focused context.</p></div><aside class="notes"><p><strong>26–27 min</strong></p>
-<ul>
-<li>Ask for a prediction before revealing the result. The longer version still contained the relevant information. What else did the model have to sort through?</li>
-<li>Distractors are plausible near-misses. Ask for an example of something from an earlier turn that could distract the model later.</li>
-</ul>
-<p><strong>Sources</strong></p>
-<ul>
-<li>6M, slide 16.</li>
-<li><a href="https://www.trychroma.com/research/context-rot">Hong, Troynikov and Huber, Context Rot, 2025</a>.</li>
+<li><a href="https://developers.openai.com/api/docs/models/compare?model=gpt-4.1">GPT-4.1 context window</a></li>
+<li><a href="https://opencode.ai/docs/rules/">Project instructions</a> and <a href="https://opencode.ai/docs/tools/">tools</a></li>
 </ul></aside></section>
 <section class="standard"><div class="page"><h2>Mitigating context limitations</h2>
 <p><strong>Compacting.</strong> Summarize the context so far and use this as the new context. What might we lose?</p>
 <p><strong>Agents and tools.</strong> Use a new model call to do a self-contained task. Keep only its output in the main conversation.</p>
-<p><strong>Memory.</strong> Save information outside the conversation and bring it back into context as needed.</p></div><aside class="notes"><p><strong>27–30 min</strong></p>
+<p><strong>Memory.</strong> Save information outside the conversation and bring it back into context as needed.</p></div><aside class="notes"><p><strong>19–21 min</strong></p>
 <ul>
-<li>Think about a PDF converted to text earlier in a long conversation. What would you keep? When would you want the original back?</li>
-<li>If you save a fact for tomorrow, what has to happen before it can affect the next prediction?</li>
-<li>Return to the first transcript. Ask a student to describe what the app would have to add for “And its population?” to make sense in a new chat.</li>
+<li>Which of these approaches would you use if the chat were about to run out of space? Start with compacting.</li>
 </ul>
 <p><strong>Source</strong></p>
 <ul>

@@ -1,19 +1,15 @@
 ---
-title: Checking an Agent’s Work
+title: Checking an Agent’s Work Lab
 direct: true
 sessions:
 - date: '2027-01-12'
   start: 09:00
   end: '10:00'
   topic: Hallucinations
-  description: Why can a model produce a convincing answer that is wrong? Practice separating claims you can verify from guesses
-    and checking them against a source.
 - date: '2027-01-12'
   start: '10:00'
   end: '12:00'
-  topic: Harness Tools and Agents Lab
-  description: Use a coding agent to make a small change to your prototype. Give it a way to test the result, then inspect
-    the changes and try the feature yourself.
+  topic: Harness Tools and Agents
 ---
 
 Your partner will try the prototype tomorrow. What would persuade you that an agent’s answer or proposed fix is correct?

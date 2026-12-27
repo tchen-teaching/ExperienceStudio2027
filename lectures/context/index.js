@@ -1,75 +1,149 @@
-const toggle = document.querySelector('#toggle-history');
-const turn = document.querySelector('#turn-one');
+const userView = document.querySelector('#user-view');
+const composer = makeComposer();
+const transcript = userView.closest('.transcript');
+const slide = transcript.closest('section');
 
-function showTurn(visible) {
-  turn.hidden = !visible;
-  toggle.setAttribute('aria-expanded', String(visible));
-  toggle.textContent = visible ? 'Hide first turn' : 'Show first turn';
-}
-
-toggle.onclick = () => showTurn(turn.hidden);
-Reveal.on('slidechanged', () => showTurn(true));
-
-// Keep Reveal's arrow shortcuts from taking over the two sliders.
-function slider(id, update) {
-  const control = document.getElementById(id);
-  control.addEventListener('keydown', event => {
-    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) {
-      event.stopPropagation();
-    }
-  });
-  const render = () => {
-    const fraction = (control.valueAsNumber - Number(control.min)) / (control.max - control.min);
-    control.style.setProperty('--filled', fraction * 100 + '%');
-    update(control, fraction);
-  };
-  control.oninput = render;
-  render();
-  return control;
-}
-
-const tokens = slider('used-tokens', (control, fraction) => {
-  const used = control.valueAsNumber;
-  const capacity = Number(control.max);
-  const format = n => n.toLocaleString('en-US');
-  document.querySelector('#percent-used').textContent = Math.round(fraction * 100) + '%';
-  document.querySelector('#token-usage').textContent = format(used) + ' of ' + format(capacity) + ' tokens';
-  document.querySelector('#remaining').textContent = format(capacity - used) + ' tokens left';
+// Only the model transcript owns Reveal fragments. Mirror their visibility in chat.
+const messages = Array.from(transcript.querySelectorAll('[data-speaker]'), line => {
+  const bubble = document.createElement('div');
+  if (line.dataset.speaker === 'user') bubble.className = 'questioner';
+  bubble.textContent = line.textContent;
+  userView.append(bubble);
+  return { bubble, fragment: line.closest('.fragment') };
 });
-document.querySelector('#reset-window').onclick = () => {
-  tokens.value = tokens.defaultValue;
-  tokens.oninput();
-};
+userView.append(composer);
 
-const curve = document.querySelector('#accuracy-curve');
-slider('doc-position', (control, fraction) => {
-  // Find the point by horizontal position, independent of the curve's arc length.
-  const x = 20 + fraction * 500;
-  let low = 0, high = curve.getTotalLength();
-  for (let i = 0; i < 16; i++) {
-    const mid = (low + high) / 2;
-    if (curve.getPointAtLength(mid).x < x) low = mid;
-    else high = mid;
+function syncTranscript() {
+  for (const { bubble, fragment } of messages) {
+    bubble.hidden = !fragment.classList.contains('visible');
   }
-  const { y } = curve.getPointAtLength(high);
-  document.querySelector('#doc-point').setAttribute('cx', x);
-  document.querySelector('#doc-point').setAttribute('cy', y);
-  document.querySelector('#doc-guide').setAttribute('d', `M${x} ${y}V277`);
-  control.nextElementSibling.textContent = 'Answer in document ' + control.value + ' of ' + control.max;
-});
+}
 
-const heatmap = document.querySelector('.heatmap img');
-const zoom = document.createElement('button');
-zoom.className = 'zoom-chart';
-zoom.setAttribute('aria-label', 'Enlarge retrieval chart');
-heatmap.replaceWith(zoom);
-zoom.append(heatmap);
-const viewer = document.createElement('dialog');
-viewer.className = 'chart-viewer';
-viewer.setAttribute('aria-label', 'Retrieval chart. Click or press Escape to close.');
-viewer.append(heatmap.cloneNode());
-document.body.append(viewer);
-zoom.onclick = () => viewer.showModal();
-viewer.onclick = () => viewer.close();
-viewer.onkeydown = event => event.stopPropagation();
-Reveal.on('slidechanged', () => viewer.close());
+slide.addEventListener('click', () => {
+  if (!Reveal.isOverview() && messages.at(-1).bubble.hidden) {
+    Reveal.nextFragment();
+  }
+});
+for (const event of ['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden']) {
+  Reveal.on(event, () => {
+    if (Reveal.getCurrentSlide() === slide) syncTranscript();
+  });
+}
+syncTranscript();
+
+// Draw one dot per thousand tokens using the counts in the slide legend.
+const dots = document.querySelector('.token-dots');
+for (const row of document.querySelectorAll('.token-key > div')) {
+  const count = Number(row.querySelector('span').textContent.replaceAll(',', '')) / 1000;
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('i');
+    dot.style.setProperty('--dot', row.style.getPropertyValue('--dot'));
+    dots.append(dot);
+  }
+}
+
+function makeComposer() {
+  const composer = document.createElement('div');
+  composer.className = 'composer';
+  composer.setAttribute('aria-hidden', 'true');
+  composer.innerHTML = `
+    <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>
+    <span class="draft"></span>
+    <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+    <span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></span>`;
+  return composer;
+}
+
+// The transcript stays in Markdown. Only the current slide runs the simulation.
+function chatPlayback(chat) {
+  const messages = Array.from(chat.children);
+  const lines = messages.map(message => message.textContent);
+  const composer = makeComposer();
+  const draft = composer.querySelector('.draft');
+  const control = document.createElement('button');
+  control.className = 'chat-playback';
+  chat.append(composer, control);
+
+  const frames = [];
+  let duration = 0;
+  function at(delay, show) {
+    duration += delay;
+    frames.push({ time: duration, show });
+  }
+  messages.forEach((message, i) => {
+    const user = message.classList.contains('questioner');
+    const target = user ? draft : message;
+    if (!user) {
+      at(240, () => {
+        message.hidden = false;
+        message.classList.add('thinking');
+        message.innerHTML = '<i></i><i></i><i></i>';
+      });
+    }
+    at(user ? 600 : 880, () => {
+      target.classList.remove('thinking');
+      target.classList.add('typing');
+      target.textContent = '';
+    });
+    const pieces = user ? Array.from(lines[i]) : lines[i].match(/\S+\s*/g);
+    for (const piece of pieces) at(user ? 32 : 118, () => target.append(piece));
+    at(user ? 400 : 180, () => {
+      target.classList.remove('typing');
+      draft.textContent = '';
+      message.hidden = false;
+      message.textContent = lines[i];
+    });
+  });
+
+  let frame, started, elapsed, next;
+  function tick() {
+    elapsed = performance.now() - started;
+    while (next < frames.length && frames[next].time <= elapsed) frames[next++].show();
+    if (next < frames.length) frame = requestAnimationFrame(tick);
+    else stop();
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = null;
+    chat.classList.add('paused');
+    control.textContent = next === frames.length ? '↻ Replay' : 'Resume';
+  }
+  function play() {
+    started = performance.now() - elapsed;
+    chat.classList.remove('paused');
+    control.textContent = 'Pause';
+    tick();
+  }
+  function reset(autoplay) {
+    stop();
+    elapsed = next = 0;
+    draft.textContent = '';
+    draft.classList.remove('typing');
+    messages.forEach((message, i) => {
+      message.classList.remove('thinking', 'typing');
+      message.textContent = lines[i];
+      message.hidden = autoplay;
+    });
+    if (autoplay) play();
+    else {
+      next = frames.length;
+      control.textContent = '↻ Replay';
+    }
+  }
+  control.onclick = () => {
+    if (frame) stop();
+    else if (next === frames.length) reset(true);
+    else play();
+  };
+  function enter() {
+    reset(Reveal.getCurrentSlide()?.contains(chat) && !Reveal.isOverview() &&
+      !matchMedia('(prefers-reduced-motion: reduce), print').matches && !Reveal.isPrintView());
+  }
+  Reveal.on('slidechanged', enter);
+  Reveal.on('overviewshown', () => reset(false));
+  Reveal.on('overviewhidden', enter);
+  Reveal.on('paused', stop);
+  if (Reveal.isReady()) enter();
+  else Reveal.on('ready', enter);
+}
+chatPlayback(document.querySelector('.split .lesson-chat'));

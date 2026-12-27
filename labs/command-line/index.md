@@ -1,11 +1,10 @@
 ---
-title: Desktop Apps / Command Line Interface
+title: OpenCode/OpenRouter Lab
 direct: true
 sessions:
 - date: '2027-01-04'
   start: '09:45'
   end: '11:00'
-  description: Set up OpenCode and compare summaries of the same article. How does the result change when you put an instruction in the prompt or in an AGENTS.md file?
 ---
 
 ## 1. Set up OpenCode
