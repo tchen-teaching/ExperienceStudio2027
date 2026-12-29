@@ -1,10 +1,11 @@
 ---
+gradescope: 9273135
 title: OpenCode/OpenRouter Lab
 direct: true
 sessions:
 - date: '2027-01-04'
-  start: '09:45'
-  end: '11:00'
+  start: '14:30'
+  end: '15:30'
 ---
 
 ## 1. Set up OpenCode

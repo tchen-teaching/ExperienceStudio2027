@@ -4,8 +4,8 @@ kind: discussion
 direct: true
 sessions:
 - date: '2027-01-04'
-  start: '09:00'
-  end: '09:45'
+  start: '13:00'
+  end: '14:00'
   description: Class overview and groups to meet people.
 ---
 

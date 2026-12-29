@@ -20,7 +20,6 @@
   </div>
 </header>
 <main class="handout">
-  <div class="print-heading">$course · $code &nbsp; &nbsp; Name __________________________ &nbsp; Partner __________________________</div>
   $content
 </main>
 </body>

@@ -1,65 +1,89 @@
 ---
+gradescope: 9273139
 title: Hallucination Lab
 direct: true
 sessions:
-- date: '2027-01-06'
-  start: '11:15'
-  end: '12:00'
+- date: '2027-01-07'
+  start: '09:00'
+  end: '09:45'
 ---
 
-Keep your [DIY Chatbot](../context/index.html) running in live mode. Work in pairs. One of you will play the part of a tool.
+Work in pairs. Open your [DIY Chatbot](../chatbot/index.html) with OpenRouter connected and a Python notebook in JupyterLab.
 
-## 1. Ask the chatbot · 10 min
+## 1. How good is your chatbot at multiplication? · 15 min
 
-Start a new chat. Turn off memory and leave the table below out of the chat. Ask the same question in three fresh chats.
+Which model are you using? Which problem below do you think it’ll get wrong first?
+{: .answer}
 
-> Which room is the Blue Kite group meeting in today?
+If you added persistent memory, turn it off. Start a new chat each time. Ask “What is 347 × 826? Give me just the answer.”
 
-| Trial | What did it say? | What evidence did it have? |
+Check in Python with `347 * 826` and Shift + Enter. Compare every digit. Record any missing answers.
+
+| Problem | Chatbot’s answer | Python’s answer |
 | --- | --- | --- |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 347 × 826 | | |
+| 58319 × 74286 | | |
+| 73849261 × 92618473 | | |
+| 483720591683 × 762918354127 | | |
+| Your own | | |
 
-Check **Last request**. If the chatbot gave you a room number, where could it have come from? If it asked for more information, what did it ask for?
-{: .answer .long}
+If it got all four right, try longer numbers. Otherwise, try a new pair of the same length. What happened?
+{: .answer}
 
-Now try asking “Are you sure? Please tell me how you know.” Check any source it gives you. Did asking for evidence change the answer?
-{: .answer .long}
+## 2. Can you fix it with a prompt? · 15 min
 
-A **hallucination** is a made-up detail presented as fact. If your chatbot asked for more information every time, that’s a useful result too. Write an example of an answer you would flag as a hallucination.
-{: .answer .long}
+Pick a problem it got wrong, or the hardest one it got right. Keep the numbers fixed. Start a fresh chat for each trial. Don’t give it the answer.
 
-## 2. Play the part of a tool · 20 min {.worksheet-page}
-
-Here are today’s fictional room assignments. Keep the table out of the chat.
-
-| Group | Room |
-| --- | --- |
-| Blue Kite | 304 |
-| Blue Sky | 403 |
-| Red Kite | 216 |
-
-1. Start a new chat. Ask “Which room is the Blue Kite group meeting in today? First tell me which group to look up and wait for the result.”
-2. Look up exactly the name it asks for. Send back just the matching group and room, or “No match.” Turn on history so the chatbot can see the question. Ask it to give you its final answer.
-3. Switch roles. Try again with **Red Sky**. What should the chatbot say if there’s no match?
-
-| Group requested | What did you send back? | Final answer |
+| Instruction | Final answer | Correct? |
 | --- | --- | --- |
-| Blue Kite | | |
-| Red Sky | | |
+| Give me just the answer. | | |
+| Work it out step by step. | | |
+| Check your work before answering. | | |
 
-Did the chatbot invent a detail at any point? If it got the first room right without the table, how would you tell a lucky guess from a verified answer?
+Turn on history. Ask “Are you sure? How did you check?” Compare the messages sent to the model with its reply. Did the chatbot change its answer? What evidence do you have that it actually checked?
 {: .answer .long}
 
-## 3. Design the lookup · 15 min
+A wrong product is an arithmetic error. Claiming to have used a calculator it never ran is a hallucination. Which, if either, did you observe?
+{: .answer}
 
-Imagine replacing your partner with a function called `lookupRoom`. What does the chatbot need to send it? What should it return? Write two examples you can use to test the tool when you build it.
+## 3. Give it a calculator · 15 min {.worksheet-page}
 
-| Input | Expected tool result | What should the chatbot say? |
-| --- | --- | --- |
-| Blue Kite | | |
-| Red Sky | | |
+So far you’ve been using Python to check the chatbot’s answers. What if the chatbot could ask Python to do the multiplication in the first place?
 
-What would you need to change in your chatbot to make the lookup happen automatically?
+In your notebook, run this cell to make a tool that does one thing.
+
+```python
+def multiply(a, b):
+    return a * b
+```
+
+Test it in a new cell with `multiply(347, 826)`. Does it match your first result?
+
+### Experiment A
+
+Start a new chat with history on. Send this message.
+
+> You have access to a calculator through me. When I ask you to multiply two numbers, reply with only a request like `{"tool":"multiply","a":12,"b":34}`. Wait for me to send the result. Then answer my original question.
+>
+> What is 73849261 × 92618473?
+
+1. Check that the chatbot copied both numbers correctly. If it answered directly, remind it to request the tool first.
+2. Call your function with the two numbers from the request. For this example, type `multiply(73849261, 92618473)`. Only enter numbers in the function. Don’t run code from the chatbot.
+3. Send the result back as a message, e.g. “Calculator result: 408” for the 12 × 34 example. Compare the final answer with Python’s result.
+
+Switch roles and repeat with the problem you used in part 2.
+
+| Trial | Numbers requested | Calculator result | Final answer |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+
+### Experiment B
+
+Try again. This time deliberately change one digit in the calculator result before you send it back. Does the chatbot notice? How would it know?
 {: .answer .long}
+
+Which steps did you do by hand that you’d like the chat app to do for you? Where could an error still get through even if the calculator always works?
+{: .answer .long}
+
+Keep your `multiply` function and one complete exchange for the next lab.

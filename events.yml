@@ -1,23 +1,16 @@
 # Events without handouts. All times are Shanghai local time.
 - date: '2027-01-04'
-  start: '11:00'
-  end: '12:00'
-  title: Project Intros
-- date: '2027-01-04'
   assignment: true
   title: Fill out interest survey
-- date: '2027-01-05'
-  start: 09:00
-  end: 09:30
-  title: Project Groups
+  url: https://docs.google.com/forms/d/e/1FAIpQLSeh2FBwT1Vz9CqV89eC9HhRE-XG05QVCFdU5eom3_AummxIDg/viewform?usp=publish-editor
 - date: '2027-01-05'
   start: '11:00'
   end: '12:00'
   title: AI Thinking Class Visit
-- date: '2027-01-07'
-  start: 09:00
-  end: '10:00'
-  title: Agents
+- date: '2027-01-05'
+  assignment: true
+  title: Feasibility Research
+  page: hw/feasibility-research.md
 - date: '2027-01-07'
   start: '10:00'
   end: '12:00'
@@ -25,30 +18,35 @@
 - date: '2027-01-07'
   assignment: true
   title: Community Partner Interviews
+  page: hw/community-partner-interviews.md
 - date: '2027-01-08'
   start: 09:00
   end: 09:30
   title: Version Control
 - date: '2027-01-08'
-  start: '10:30'
-  end: '12:00'
-  title: Project Planning
-- date: '2027-01-08'
   assignment: true
   title: Projects Plan
+  page: hw/project-plan.md
+- date: '2027-01-11'
+  start: '09:00'
+  end: '09:30'
+  title: Bias and Fairness
+- date: '2027-01-11'
+  start: '09:30'
+  end: '10:30'
+  title: Bias and Fairness Lab
+- date: '2027-01-11'
+  start: '10:30'
+  end: '11:00'
+  title: Alignment
 - date: '2027-01-11'
   start: '11:00'
   end: '12:00'
   title: Server
-- date: '2027-01-13'
-  start: 09:00
-  end: '11:00'
-  title: Partner Feedback Session
-- date: '2027-01-13'
-  start: '11:15'
-  end: '14:30'
+- date: '2027-01-12'
   assignment: true
-  title: Interview Round 2
+  title: Community Partner Followup
+  page: hw/community-partner-followup.md
 - date: '2027-01-15'
   start: 09:00
   end: '12:00'

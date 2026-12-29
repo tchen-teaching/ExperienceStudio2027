@@ -14,7 +14,7 @@ body { background: white }
 .reveal .slides section { padding: 0; text-align: left }
 .page {
   box-sizing: border-box; width: 1280px; height: 720px; padding: 74px 92px;
-  display: flex; flex-direction: column; justify-content: center; gap: 32px;
+  display: flex; flex-direction: column; justify-content: center; --slide-gap: 32px; gap: var(--slide-gap);
 }
 .reveal h1, .reveal h2 { font: 900 64px/1.08 Lato, sans-serif; letter-spacing: -.035em; text-wrap: balance }
 .page p { text-wrap: pretty }
@@ -54,8 +54,9 @@ body { background: white }
 .actions button:disabled { opacity: .45; cursor: default }
 .actions small { margin-left: auto }
 .page :is(h1,h2,h3,p,blockquote,ol,ul) { margin: 0 }
+.page > :is(p,h2,h3) + ul { margin-top: max(-.7em, 4px - var(--slide-gap)) }
 .page blockquote { margin-block: 8px }
-.page:has(> :nth-child(5)) { gap: 22px }
+.page:has(> :nth-child(5)) { --slide-gap: 22px }
 .page:has(> :nth-child(5)) blockquote { font-size: 46px }
 .page small { display: block }
 .reveal .slide-number a { text-decoration: none }

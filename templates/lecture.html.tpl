@@ -29,6 +29,13 @@ Reveal.initialize({
   transition: 'none', backgroundTransition: 'none', controls: false,
   slideNumber: 'c/t', plugins: [RevealNotes]
 });
+window.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !Reveal.isOverview() ||
+      document.querySelector('.reveal .overlay, dialog[open]')) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (!event.repeat) location.assign('../../index.html');
+}, true);
 </script>
 $script
 </body>

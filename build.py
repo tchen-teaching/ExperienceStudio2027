@@ -9,7 +9,6 @@ from html import escape
 import json
 from pathlib import Path
 from shutil import copyfile
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import re
 from string import Template
 from xml.etree import ElementTree as ET
@@ -23,9 +22,26 @@ TEMPLATES = ROOT / 'templates'
 EXTENSIONS = ['tables', 'fenced_code', 'attr_list']
 
 
+GRADESCOPE = 'https://www.gradescope.com/courses/1469417'
+
+
+def submission_link(meta):
+    assignment = meta.get('gradescope')
+    if assignment is None:
+        return ''
+    if not re.fullmatch(r'[0-9]+', assignment):
+        raise ValueError(f"{meta['title']}: expected a numeric Gradescope assignment ID")
+    return (f'<a class="submission-link" href="{GRADESCOPE}/assignments/{assignment}">'
+            'Submit on Gradescope</a>')
+
+
 def read_yaml(text):
     # Dates and times stay literal, even if the author omits quotes.
     return yaml.load(text, Loader=yaml.BaseLoader)
+
+
+# Shanghai hours for the start of each day's three-hour class block.
+GRID_STARTS = {d: 13 if d == 4 else 9 for d in range(4, 16) if date(2027, 1, d).weekday() < 5}
 
 
 def sessions(rows, source, page_title=None):
@@ -49,8 +65,9 @@ def sessions(rows, source, page_title=None):
             continue
         if not all(re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d', t) for t in (start, end)):
             raise ValueError(f'{source}: use HH:MM in 24-hour time')
-        if end <= start or (not assignment and not '09:00' <= start < '12:00'):
-            raise ValueError(f'{source}: invalid interval for morning grid {start}–{end}')
+        first_hour = GRID_STARTS[day.day]
+        if end <= start or (not assignment and not first_hour <= int(start[:2]) < first_hour + 3):
+            raise ValueError(f'{source}: invalid interval for class block {start}–{end}')
         event = [day.day, start, end, row['title'], row.get('description', '')]
         if page_title:
             event.extend([source.with_suffix('.html').relative_to(ROOT).as_posix(), row.get('topic', '')])
@@ -156,21 +173,31 @@ def build(output=ROOT):
     sections = CourseSections(md, home['code'] + ' · ' + home['credits'])
     md.treeprocessors.register(sections, 'course-sections', 1)
     course = {key: escape(value) for key, value in home.items()}
-    pages = {ROOT / 'index.md': render('home', **course, content=md.convert(body))}
+    pages = {ROOT / 'index.md': render('home', **course, gradescope=GRADESCOPE, content=md.convert(body))}
     shared = dict(course=course['title'], code=course['code'], term=course['term'])
 
-    for path in ROOT.glob('*.md'):
+    for path in [*ROOT.glob('*.md'), *ROOT.glob('hw/*.md')]:
         if path.name in ('README.md', 'index.md') or not path.read_text(encoding='utf8').startswith('---\n'):
             continue
         meta, body = read_page(path)
-        pages[path] = render('page', **shared, title=escape(meta['title']),
+        pages[path] = render('page', **shared, submission=submission_link(meta), title=escape(meta['title']),
+                             root='' if path.parent == ROOT else '../',
                              content=markdown.markdown(body, extensions=EXTENSIONS))
 
     rows = read_yaml((ROOT / 'events.yml').read_text(encoding='utf8'))
     events, assignments = [], []
     for row in rows:
         target = assignments if row.get('assignment') == 'true' else events
-        target.extend(sessions([row], 'events.yml'))
+        for event in sessions([row], 'events.yml'):
+            if 'url' in row:
+                if 'page' in row or not row['url'].startswith('https://'):
+                    raise ValueError('events.yml: use either a local page or an HTTPS URL')
+                event.extend([row['url'], '', True])
+            elif 'page' in row:
+                source, sep, fragment = row['page'].partition('#')
+                href = Path(source).with_suffix('.html').as_posix()
+                event.extend([href + sep + fragment, '', True])
+            target.append(event)
     lectures = {}
     for path in entries(ROOT / 'lectures'):
         lectures[path.parent.name] = path
@@ -180,10 +207,6 @@ def build(output=ROOT):
             for row in sessions(meta['sessions'], path, meta['title']):
                 events.append(row + [True])
 
-    catalog = LABS / 'fairness' / 'catalog.md'
-    meta, body = read_page(catalog)
-    pages[catalog] = render('catalog', title=escape(meta['title']), label=escape(meta['label']),
-                            content=markdown.markdown(body, extensions=EXTENSIONS))
     index = LABS / 'index.md'
     reminder = markdown.markdown((TEMPLATES / 'lab-reminder.md').read_text(encoding='utf8'))
     handouts = []
@@ -202,7 +225,7 @@ def build(output=ROOT):
         slides = meta.get('slides')
         if slides and slides not in lectures:
             raise ValueError(f'{path}: unknown lecture {slides}')
-        handouts.append((rows, path, meta['title'], body, kind, slides))
+        handouts.append((rows, path, meta['title'], body, kind, slides, submission_link(meta)))
 
     events.sort()
     for a, b in zip(events, events[1:]):
@@ -210,7 +233,7 @@ def build(output=ROOT):
             raise ValueError(f'Overlapping sessions on Jan {a[0]}: {a[3]} and {b[3]}')
 
     links = []
-    for rows, path, title, body, kind, slides in sorted(handouts):
+    for rows, path, title, body, kind, slides, submission in sorted(handouts):
         filename = path.with_suffix('.html').relative_to(LABS).as_posix()
         times = []
         for day, start, end, _, _, _, topic in rows:
@@ -225,13 +248,13 @@ def build(output=ROOT):
             return f'<a class="slides-link" href="{root}lectures/{slides}/index.html">Lecture slides</a>'
         if kind == 'lab':
             tag = f'Lab {len(links) + 1}'
-            links.append(f'<li><a href="{filename}">{tag} · {escape(title)}</a><div>{subtitle}</div>{slide_link("../")}</li>')
+            links.append(f'<li><a href="{filename}">{tag} · {escape(title)}</a><div>{subtitle}</div>{slide_link("../")}{submission}</li>')
         instructions = markdown.markdown(body, extensions=EXTENSIONS)
         record = f'<div class="record">{reminder}</div>' if kind == 'lab' else ''
         pages[path] = render('lab', **shared, root='../../', title=escape(title), content=f"""
       <div class="lab-tag">{tag} · {course['term']}</div>
       <h1>{escape(title)}</h1>
-      <div class="session-times">{subtitle} · {course['timezone']}</div>{slide_link("../../")}
+      <div class="session-times">{subtitle} · {course['timezone']}</div>{slide_link("../../")}{submission}
       <div class="instructions">{instructions}</div>
       {record}""".strip())
 
@@ -241,13 +264,13 @@ def build(output=ROOT):
     lab_list = '<ol class="lab-list">' + '\n'.join(links) + '</ol>'
     pages[index] = render('lab', **shared, root='../', title=title, content=f'<h1>{title}</h1>{intro}{lab_list}')
 
-    # Package only the classroom starter files, never a local environment or credentials.
-    starter = LABS / 'context' / 'chat'
-    bundle = output / 'labs/context/chat.zip'
-    bundle.parent.mkdir(parents=True, exist_ok=True)
-    with ZipFile(bundle, 'w') as archive:
-        for name in ('index.html', 'style.css', 'lab.js', 'app.js', 'server.py'):
-            archive.writestr(ZipInfo(name), (starter / name).read_bytes(), compress_type=ZIP_DEFLATED)
+    # Validate links once the handouts have also been rendered.
+    for row in rows:
+        if 'page' in row:
+            source, _, fragment = row['page'].partition('#')
+            page = ROOT / source
+            if page not in pages or (fragment and f'id="{fragment}"' not in pages[page]):
+                raise ValueError(f"events.yml: unknown page or section {row['page']}")
 
     for source, html in pages.items():
         notice = f'<!-- Generated by build.py. Edit {source.relative_to(ROOT)}. -->'
@@ -274,6 +297,7 @@ def build(output=ROOT):
     data = json.dumps(events, ensure_ascii=False, indent=2)
     (output / 'schedule.js').write_text(
         '// Generated by build.py from events.yml, lectures/*/index.md and labs/*/index.md.\nconst activities = ' + data + ';\n'
+        + 'const gridStarts = ' + json.dumps(GRID_STARTS) + ';\n'
         + 'const assignments = ' + json.dumps(assignments, ensure_ascii=False, indent=2) + ';\n',
         encoding='utf8')
     print(f'Built {len(pages)} pages and {len(events) + len(assignments)} calendar entries.')

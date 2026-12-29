@@ -2,8 +2,8 @@
 const activities = [
   [
     4,
-    "09:00",
-    "09:45",
+    "13:00",
+    "14:00",
     "Introduction Activity",
     "Class overview and groups to meet people.",
     "labs/introductions/index.html",
@@ -12,8 +12,18 @@ const activities = [
   ],
   [
     4,
-    "09:45",
-    "11:00",
+    "14:00",
+    "14:30",
+    "Course Intro",
+    "",
+    "lectures/intro/index.html",
+    "",
+    true
+  ],
+  [
+    4,
+    "14:30",
+    "15:30",
     "OpenCode/OpenRouter Lab",
     "",
     "labs/command-line/index.html",
@@ -22,17 +32,23 @@ const activities = [
   ],
   [
     4,
-    "11:00",
-    "12:00",
+    "15:30",
+    "16:00",
     "Project Intros",
-    ""
+    "",
+    "labs/project-intros/index.html",
+    "",
+    true
   ],
   [
     5,
     "09:00",
     "09:30",
     "Project Groups",
-    ""
+    "",
+    "labs/project-groups/index.html",
+    "",
+    true
   ],
   [
     5,
@@ -74,29 +90,32 @@ const activities = [
   [
     6,
     "09:30",
-    "11:15",
+    "11:00",
     "DIY Chatbot Lab",
     "",
-    "labs/context/index.html",
+    "labs/chatbot/index.html",
     "",
     true
   ],
   [
     6,
-    "11:15",
+    "11:00",
     "12:00",
-    "Hallucination Lab",
+    "Interview Prep.",
     "",
-    "labs/hallucination/index.html",
+    "labs/project-planning/index.html",
     "",
     true
   ],
   [
     7,
     "09:00",
-    "10:00",
-    "Agents",
-    ""
+    "09:45",
+    "Hallucination Lab",
+    "",
+    "labs/hallucination/index.html",
+    "",
+    true
   ],
   [
     7,
@@ -114,30 +133,34 @@ const activities = [
   ],
   [
     8,
+    "09:30",
     "10:30",
-    "12:00",
-    "Project Planning",
-    ""
+    "Agents and Tools Lab",
+    "",
+    "labs/agents/index.html",
+    "",
+    true
   ],
   [
     11,
     "09:00",
-    "10:00",
-    "Alignment, Bias and Fairness Lab",
-    "",
-    "labs/fairness/index.html",
-    "Alignment",
-    true
+    "09:30",
+    "Bias and Fairness",
+    ""
   ],
   [
     11,
-    "10:00",
+    "09:30",
+    "10:30",
+    "Bias and Fairness Lab",
+    ""
+  ],
+  [
+    11,
+    "10:30",
     "11:00",
-    "Alignment, Bias and Fairness Lab",
-    "",
-    "labs/fairness/index.html",
-    "Bias / Fairness",
-    true
+    "Alignment",
+    ""
   ],
   [
     11,
@@ -148,30 +171,13 @@ const activities = [
   ],
   [
     12,
-    "09:00",
-    "10:00",
-    "Checking an Agent’s Work Lab",
-    "",
-    "labs/tools/index.html",
-    "Hallucinations",
-    true
-  ],
-  [
-    12,
     "10:00",
     "12:00",
-    "Checking an Agent’s Work Lab",
+    "Group Feedback Session",
     "",
-    "labs/tools/index.html",
-    "Harness Tools and Agents",
+    "labs/partner-feedback/index.html",
+    "",
     true
-  ],
-  [
-    13,
-    "09:00",
-    "11:00",
-    "Partner Feedback Session",
-    ""
   ],
   [
     15,
@@ -181,33 +187,56 @@ const activities = [
     ""
   ]
 ];
+const gridStarts = {"4": 13, "5": 9, "6": 9, "7": 9, "8": 9, "11": 9, "12": 9, "13": 9, "14": 9, "15": 9};
 const assignments = [
   [
     4,
     "",
     "",
     "Fill out interest survey",
-    ""
+    "",
+    "https://docs.google.com/forms/d/e/1FAIpQLSeh2FBwT1Vz9CqV89eC9HhRE-XG05QVCFdU5eom3_AummxIDg/viewform?usp=publish-editor",
+    "",
+    true
+  ],
+  [
+    5,
+    "",
+    "",
+    "Feasibility Research",
+    "",
+    "hw/feasibility-research.html",
+    "",
+    true
   ],
   [
     7,
     "",
     "",
     "Community Partner Interviews",
-    ""
+    "",
+    "hw/community-partner-interviews.html",
+    "",
+    true
   ],
   [
     8,
     "",
     "",
     "Projects Plan",
-    ""
+    "",
+    "hw/project-plan.html",
+    "",
+    true
   ],
   [
-    13,
-    "11:15",
-    "14:30",
-    "Interview Round 2",
-    ""
+    12,
+    "",
+    "",
+    "Community Partner Followup",
+    "",
+    "hw/community-partner-followup.html",
+    "",
+    true
   ]
 ];

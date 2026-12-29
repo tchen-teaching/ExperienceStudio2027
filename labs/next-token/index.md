@@ -1,7 +1,7 @@
 ---
+gradescope: 9273138
 title: Next Token Lab
 direct: true
-slides: next-token
 sessions:
 - date: '2027-01-05'
   start: '10:00'

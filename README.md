@@ -14,9 +14,12 @@ Edit Markdown, then rebuild and refresh the browser. Each page has a Markdown fi
 
 - `index.md` contains the course details and syllabus. Each `##` starts a section. Keep the existing `{#...}` anchors when renaming headings so links and styling continue to work.
 - `ai-disclosure.md` uses the standard page layout. To add another page, copy it to a new filename in the root and link to the resulting `.html` file. Root Markdown files with YAML front matter are published, except `README.md`.
+- Add a numeric `gradescope:` assignment ID to the YAML header of a lab or homework page to show its submission link. The course URL is set in `build.py`.
+- Homework pages live in `hw/`. Edit the Markdown files and link them from the HW row in `events.yml` with `assignment: true` and a path such as `page: hw/feasibility-research.md`.
 - `labs/index.md` introduces the automatically numbered list of labs.
-- `labs/fairness/catalog.md` provides the practice catalog text. The search example in `templates/catalog.html.tpl` intentionally misses a matching translation.
 - The `labs/*/index.md` files contain the handouts and their calendar entries. Edit `templates/lab-reminder.md` to change the AI reminder shared by all numbered labs.
+
+To reserve blank space on a printed worksheet, put `{: .answer style="--answer-space: 3cm"}` immediately below a question without a blank line. Adjust the length for each question. The web layout stays unchanged.
 
 Run this from the repository root with [uv](https://docs.astral.sh/uv/).
 
@@ -62,7 +65,7 @@ Set `direct: true` at the top level to link every calendar block straight to the
 
 Use `kind: discussion` (as in `labs/introductions/index.md`) or `kind: activity` for an unnumbered page.
 
-Edit `events.yml` for meetings without handouts. Use `assignment: true` for the row below noon. Assignments require a date and title and can omit both times. The grid covers weekday mornings January 4–15. A session ending after noon shows its full time and a continuation arrow. The build checks for overlaps and invalid dates or times.
+Edit `events.yml` for meetings without handouts. Use `assignment: true` for the row below class. Assignments require a date and title and can omit both times. The first Monday runs from 1 to 4 pm. Other days run from 9 am to noon. The grid uses the start hours in `GRID_STARTS` in `build.py`. The build checks for overlaps and invalid dates or times.
 
 ## Lecture slides
 
