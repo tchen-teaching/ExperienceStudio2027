@@ -1,6 +1,7 @@
 ---
 title: Project Groups
 kind: activity
+finalized: true
 direct: true
 sessions:
 - date: '2027-01-05'
@@ -39,5 +40,5 @@ What options exist that you can use?
 Is the scope of the pieces reasonable to complete within a week?
 
 
-For each group write down one-to-two sentences summarizing the general topics you will research.
+For each group member, write down a plan sentences summarizing the general topics you will do background research on.
 {: .answer style="--answer-space: 10cm"}

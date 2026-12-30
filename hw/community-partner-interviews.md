@@ -17,7 +17,7 @@ Briefly introduce yourselves and describe the topic of the project your group is
 Provide a brief summarize of what you heard. 
 Give your partner a chance to correct anything you misunderstood. 
 
-Agree on how you’ll [follow up with your partner](community-partner-followup.html) on or before Tuesday, January 12. Let them know what your next steps will be.
+Agree on how you’ll [follow up with your partner](community-partner-followup.html) by Wednesday evening, January 13. Let them know what your next steps will be.
 If they are willing you may also exchange contact information in case any questions come up in the mean time.
 
 ## For class

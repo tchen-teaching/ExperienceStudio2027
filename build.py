@@ -44,6 +44,16 @@ def read_yaml(text):
 GRID_STARTS = {d: 13 if d == 4 else 9 for d in range(4, 16) if date(2027, 1, d).weekday() < 5}
 
 
+def calendar_entry(event, metadata):
+    finalized = metadata.get('finalized', 'false')
+    if finalized not in ('true', 'false'):
+        raise ValueError(f'{event[3]}: finalized must be true or false')
+    if finalized == 'true':
+        # Entries without a link omit the URL, topic and direct-link flag.
+        return event + [None] * (8 - len(event)) + [True]
+    return event
+
+
 def sessions(rows, source, page_title=None):
     if not isinstance(rows, list) or not rows:
         raise ValueError(f'{source}: expected at least one session')
@@ -161,7 +171,8 @@ def build(output=ROOT):
                   'fonts/*.woff2', 'fonts/*LICENSE', 'avatars/*.svg', 'avatars/LICENSE',
                   'vendor/reveal/*.css', 'vendor/reveal/*.js', 'vendor/reveal/LICENSE',
                   'lectures/*/index.js', 'lectures/*/images/*.svg',
-                  'lectures/next-token/images/shannon.png', 'labs/next-token/qwen.ipynb']
+                  'lectures/next-token/images/shannon.png', 'labs/next-token/tokenizers.ipynb',
+                  'labs/next-token/qwen.ipynb']
         for pattern in assets:
             for source in ROOT.glob(pattern):
                 target = output / source.relative_to(ROOT)
@@ -197,7 +208,7 @@ def build(output=ROOT):
                 source, sep, fragment = row['page'].partition('#')
                 href = Path(source).with_suffix('.html').as_posix()
                 event.extend([href + sep + fragment, '', True])
-            target.append(event)
+            target.append(calendar_entry(event, row))
     lectures = {}
     for path in entries(ROOT / 'lectures'):
         lectures[path.parent.name] = path
@@ -205,10 +216,9 @@ def build(output=ROOT):
         pages[path] = lecture(path, course, meta, body, public)
         if 'sessions' in meta:
             for row in sessions(meta['sessions'], path, meta['title']):
-                events.append(row + [True])
+                events.append(calendar_entry(row + [True], meta))
 
     index = LABS / 'index.md'
-    reminder = markdown.markdown((TEMPLATES / 'lab-reminder.md').read_text(encoding='utf8'))
     handouts = []
     for path in entries(LABS):
         meta, body = read_page(path)
@@ -218,7 +228,7 @@ def build(output=ROOT):
         direct = meta.get('direct', 'false')
         if direct not in ('true', 'false'):
             raise ValueError(f'{path}: direct must be true or false')
-        events.extend(row + [direct == 'true'] for row in rows)
+        events.extend(calendar_entry(row + [direct == 'true'], meta) for row in rows)
         kind = meta.get('kind', 'lab')
         if kind not in ('lab', 'activity', 'discussion'):
             raise ValueError(f'{path}: expected kind lab, activity or discussion')
@@ -250,13 +260,12 @@ def build(output=ROOT):
             tag = f'Lab {len(links) + 1}'
             links.append(f'<li><a href="{filename}">{tag} · {escape(title)}</a><div>{subtitle}</div>{slide_link("../")}{submission}</li>')
         instructions = markdown.markdown(body, extensions=EXTENSIONS)
-        record = f'<div class="record">{reminder}</div>' if kind == 'lab' else ''
+        instructions_class = 'instructions numbered-lab' if kind == 'lab' else 'instructions'
         pages[path] = render('lab', **shared, root='../../', title=escape(title), content=f"""
       <div class="lab-tag">{tag} · {course['term']}</div>
       <h1>{escape(title)}</h1>
       <div class="session-times">{subtitle} · {course['timezone']}</div>{slide_link("../../")}{submission}
-      <div class="instructions">{instructions}</div>
-      {record}""".strip())
+      <div class="{instructions_class}">{instructions}</div>""".strip())
 
     meta, body = read_page(index)
     title = escape(meta['title'])
@@ -278,7 +287,11 @@ def build(output=ROOT):
         page = output / source.relative_to(ROOT).with_suffix('.html')
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_text(html, encoding='utf8')
-    # Preserve bookmarks from the original flat layout, including Reveal slide hashes.
+    # Preserve bookmarks from the former OpenCode lab name and flat layout.
+    redirects = {
+        Path('labs/command-line.html'): 'opencode/index.html',
+        Path('labs/command-line/index.html'): '../opencode/index.html',
+    }
     for path in pages:
         if path.parent.parent not in (LABS, ROOT / 'lectures'):
             continue
@@ -287,7 +300,10 @@ def build(output=ROOT):
             continue
         old = path.parent.parent / (slug + '.html')
         target = path.with_suffix('.html').relative_to(old.parent).as_posix()
-        (output / old.relative_to(ROOT)).write_text(f"""<!doctype html>
+        redirects[old.relative_to(ROOT)] = target
+    for old, target in redirects.items():
+        (output / old).parent.mkdir(parents=True, exist_ok=True)
+        (output / old).write_text(f"""<!doctype html>
 <meta charset="utf-8">
 <title>Course material</title>
 <script>location.replace("{target}" + location.search + location.hash)</script>

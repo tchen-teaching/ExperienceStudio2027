@@ -210,3 +210,4 @@ dialog p { margin-top: 18px }
 .event .topic { white-space: normal; font-style: italic }
 .list .event:has(.topic) { display: grid; grid-template-columns: 1fr auto; row-gap: 3px }
 .list .topic { grid-column: 1 / -1 }
+.event b.finalized::after { content: '\a0✓'; color: #167552; font-size: .9em }

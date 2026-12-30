@@ -22,7 +22,7 @@ No previous coding knowledge is necessary.
 
 By the end of the course, a successful student should be able to…
 
-- …use a command-line and web-based AI tools to perform tasks such as background research, creating websites or applications, and exploring existing codebases.
+- …use OpenCode and web-based AI tools to perform tasks such as background research, creating websites or applications, and exploring existing codebases.
 - …provide an explanation of key concepts underpinning how LLMs work (next token prediction, context window, tools and agents, hallucination, and fairness) that can be understood by a lay person.
 
 In addition, students should demonstrate good-faith effort to improve their ability to…

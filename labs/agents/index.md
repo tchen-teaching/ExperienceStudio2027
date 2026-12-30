@@ -4,13 +4,13 @@ title: Agents and Tools Lab
 direct: true
 sessions:
 - date: '2027-01-08'
-  start: '09:30'
-  end: '10:30'
+  start: '10:00'
+  end: '11:00'
 ---
 
 In this lab, we will build a harness for a chat tool similar to ChatGPT’s web interface. The harness is the code around the model that decides what information to send it and runs the tools it asks to use.
 
-Work in pairs. Make a copy of your [DIY Chatbot](../chatbot/index.html) folder and open it in OpenCode. Start your server and check that you can get a response from OpenRouter. Have your conversation from the [Hallucination Lab](../hallucination/index.html) handy.
+Work in pairs. Open the copy of your [DIY Chatbot](../chatbot/index.html) from the [Working with Agents Lab](../working-with-agents/index.html) in OpenCode. Start your server and check that you can get a response from OpenRouter. Have your conversation from the [Hallucination Lab](../hallucination/index.html) handy.
 
 ## 1. What can your chatbot do? · 10 min
 

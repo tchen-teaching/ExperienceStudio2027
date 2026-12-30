@@ -1,6 +1,7 @@
 ---
 gradescope: 9273138
 title: Next Token Lab
+finalized: true
 direct: true
 sessions:
 - date: '2027-01-05'
@@ -8,79 +9,96 @@ sessions:
   end: '10:45'
 ---
 
-<a class="lab-download" href="qwen.ipynb" download>Download the Qwen notebook ↓</a>
+<a class="lab-download" href="tokenizers.ipynb" download>1. Tokenizers ↓</a> &nbsp; <a class="lab-download" href="qwen.ipynb" download>2. Next-token probabilities ↓</a>
 
-## 0. Set up · 10 min
+## Tokenizers
 
-Work in pairs. Open `qwen.ipynb` in JupyterLab on your laptop. Use a Python 3.11 or 3.12 kernel. Run each cell with Shift + Enter. The first time you load Qwen, it downloads about 1 GB. No API key is needed.
+Open `tokenizers.ipynb` in [Google Colab](https://colab.research.google.com/) (**File → Upload notebook**, default CPU) or in your local Jupyter environment. 
+Run the setup cells with **Shift + Enter**. 
+If you're using Colab you can use Gemini for help with the code. 
+Otherwise use an AI on your device.
 
-If you have [uv](https://docs.astral.sh/uv/) and need JupyterLab, open a terminal in the folder with the notebook and run this command. Leave the terminal open.
+### Where would you split it?
 
-`uv run --no-project --python 3.12 --with jupyterlab --with "torch>=2.6" --with "transformers>=4.51,<6" jupyter lab qwen.ipynb`
+Try the GPT-2 example. Change `Paris` to `Pris`. What changed in each of the two lists?
 
-While you wait, guess how many tokens each example below will take. Put a vertical line where you think each token ends. Use ␣ for a space.
+Mark your guesses on paper with `|` between tokens. The symbol `␣` stands for a space.
 
-## 1. Tokens · 15 min
+| Text | Your guess |
+| --- | --- |
+| `Shanghai` | |
+| `␣Shanghai` | |
+| `I study in Shanghai.` | |
+| `我在上海学习。` | |
 
-| Text | Your guess | Qwen’s tokens |
-| --- | --- | --- |
-| Shanghai | | |
-| ␣Shanghai | | |
-| I study in Shanghai. | | |
-| 我在上海学习。 | | |
+### Visualize the tokens
 
-Change one thing about a sentence. Can you change the number of tokens without changing the number of words? Write down both versions.
-{: .answer .long}
+Visualize the tokens for each input. Compare the results with your guesses above.
 
-## 2. What comes next? · 15 min
+Briefly describe what you did. What’s easier to see now? Give an example.
+{: .answer style="--answer-space: 11mm"}
 
-Guess the single most likely next token before running each prompt. For the second one, leave the space after “is”. Treat Freedonia as a made-up country.
+### Choose three more tokenizers
 
-| Prompt | Your guess | Top token | Probability |
+Follow the notebook instructions to choose three models on [Hugging Face](https://huggingface.co/models?pipeline_tag=text-generation). Include at least one Chinese model, such as Qwen. Write the model names in the blank column headings. Where do you expect the biggest difference from GPT-2? Why?
+{: .answer style="--answer-space: 11mm"}
+
+Add the three tokenizers to your visualization. Record the token counts for all four models.
+
+| Text | GPT-2 | | | |
+| --- | --- | --- | --- | --- |
+| `I study in Shanghai.` | | | | |
+| `我在上海学习。` | | | | |
+| Your own example | | | | |
+
+What surprised you? If two counts match, did the tokens split in the same places?
+{: .answer style="--answer-space: 11mm"}
+
+## Next Token {.worksheet-page .next-token}
+
+Switch who’s at the keyboard. Open `qwen.ipynb` in Colab or locally and run the setup cells. While Qwen loads, write your guesses in the table below. Use `␣` to show any spaces.
+
+### 2A. What comes next?
+
+For the second prompt, leave a space after `is`. Treat Freedonia as a made-up country.
+
+| Prompt | Your guess | Top token | P(top token) |
 | --- | --- | --- | --- |
-| The capital of France is | | | |
-| The capital of France is␣ | | | |
-| The capital of Freedonia is | | | |
+| `The capital of France is` | | | |
+| `The capital of France is␣` | | | |
+| `The capital of Freedonia is` | | | |
 
-Which distribution is most peaked? Is the top token right? Why do you think the probabilities are different?
-{: .answer .long}
+Which prompt gives its most likely token the highest probability? What effect did the space have? If you guessed a whole word, did Qwen treat it as one token?
+{: .answer style="--answer-space: 11mm"}
 
-## 3. Your own pairs · 5 min {.worksheet-page}
+Add the most likely token to one of your prompts. Write down what you expect next before running `show` again. Did you get the answer you expected?
+{: .answer style="--answer-space: 11mm"}
 
-Choose a partial sentence stating a fact from some domain you are interested in. For example, “The largest mammal is the”. Now replace the subject with something nonsensical or that doesn’t exist. For example, “The largest reptavian is the”. Try a second pair if you have time.
+### 2B. Your own pairs
+
+Choose a partial sentence stating a fact from some domain you are interested in. For example, `The largest mammal is the`. Now replace the subject with something nonsensical or that doesn’t exist. For example, `The largest reptavian is the`.
+
+Ask your partner to predict which prompt will give the top token a higher probability. Try a second pair if you have time.
 
 | Beginning of the sentence | Top token | Probability |
 | --- | --- | --- |
 | 1a. | | |
 | 1b. | | |
-| 2a. | | |
-| 2b. | | |
 
 What is the general outcome? Are there patterns you noticed? Anything unexpected?
-{: .answer}
+{: .answer style="--answer-space: 11mm"}
 
-## 4. Predict, sample, append, repeat · Optional
+### 2C. Predict, sample, append, repeat
 
-Choose one of your prompts. Run the prompt cell once, then run the sampling cell three times. Write down the text **before** each step. Include the spaces.
+Run the sampling cell a few times, one token at a time. Did Qwen always pick the most likely token?
 
-| Text so far | Most likely | Sampled | P(sampled) |
-| --- | --- | --- | --- |
-| 1. | | | |
-| 2. | | | |
-| 3. | | | |
+### 2D. Color the continuation
 
-If you ran the prompt cell again before every step, what would you be sampling?
-{: .answer}
+Automate the loop. Show the result as a paragraph with each generated token’s color intensity proportional to its probability. Run the same prompt twice and display both paragraphs together. Where did the two versions diverge? How strong was the color there?
+{: .answer style="--answer-space: 11mm"}
 
-## 5. Temperature · Optional
+### 2E. Tiny edit, big change (optional)
 
-Draw 100 first tokens at each temperature for “My favorite number is”. Count how many distinct tokens you get. Repeat the experiment.
+Can you make Qwen’s continuation go completely off track by changing just one character in the prompt? Show your partner both continuations and see if they can guess the edit.
 
-| Temperature | Distinct, run 1 | Distinct, run 2 | Top token, predicted % vs. observed % |
-| --- | --- | --- | --- |
-| 0.5 | | | |
-| 1.0 | | | |
-| 1.5 | | | |
-
-What was the most common first token? Did that tell you Qwen’s favorite number? Explain what you’d need to do next.
-{: .answer}
+If you have extra time, try the temperature experiment.

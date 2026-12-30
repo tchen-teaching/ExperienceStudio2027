@@ -86,4 +86,4 @@ Try again. This time deliberately change one digit in the calculator result befo
 Which steps did you do by hand that you’d like the chat app to do for you? Where could an error still get through even if the calculator always works?
 {: .answer .long}
 
-Keep your `multiply` function and one complete exchange for the next lab.
+Keep your `multiply` function and one complete exchange for the [Agents and Tools Lab](../agents/index.html).

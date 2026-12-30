@@ -8,7 +8,7 @@ title: Projects Plan
 
 ## Friday, January 8 · One plan per group
 
-Start with your first interview. What did the partner show you that changed your mind? Pick one task you can show another group and your community partner next Tuesday.
+Start with your first interview. What did the partner show you that changed your mind? Pick one task you can show other groups on Tuesday and your community partner on Wednesday.
 
 **Partner and task.** Who is going to use your tool? What do they do now?
 {: .answer .long}
@@ -41,17 +41,17 @@ What are you still waiting for? What can you use in the meantime?
 | Thu, Jan 7 · First interview | Each person records an answer, a decision and any outstanding request. |
 | Fri, Jan 8 | One project plan with a shared example and responsibilities for everyone. |
 | Mon, Jan 11 | Each person shows a first working change and one test. Reassign work if someone is blocked or overloaded. |
-| Tue, Jan 12 | Show another group your work and try theirs. Follow up with your community partner. |
-| Wed, Jan 13 | Use Tuesday’s feedback to choose a change. Test it and save a working copy. |
+| Tue, Jan 12 | Show other groups your work and try theirs. |
+| Wed, Jan 13 | Follow up with your community partner. Choose a change, test it and save a working copy. |
 | Thu, Jan 14 | Try the same task again after the change. Rehearse the demo and check everyone’s contribution record. |
 | Fri, Jan 15 · Final demos | Show the task, the partner’s feedback and the revision. Each person demonstrates or explains their own contribution. |
 
 ### Tuesday, January 12 · Try it with another group
 
-At the [feedback session](../labs/partner-feedback/index.html), give another group a task to try. Watch where they hesitate before offering help. What did you expect them to do? What did they actually do?
+At the [feedback session](../labs/group-feedback/index.html), give another group a task to try. Watch where they hesitate before offering help. What did you expect them to do? What did they actually do?
 {: .answer .long}
 
-### Tuesday, January 12 · Community partner follow-up
+### Wednesday, January 13 · Community partner follow-up
 
 When you [followed up](community-partner-followup.html), what did your community partner confirm or clarify? What did you agree to do next?
 {: .answer .long}

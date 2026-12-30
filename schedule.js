@@ -8,6 +8,7 @@ const activities = [
     "Class overview and groups to meet people.",
     "labs/introductions/index.html",
     "",
+    true,
     true
   ],
   [
@@ -18,16 +19,18 @@ const activities = [
     "",
     "lectures/intro/index.html",
     "",
+    true,
     true
   ],
   [
     4,
     "14:30",
     "15:30",
-    "OpenCode/OpenRouter Lab",
+    "OpenCode Lab",
     "",
-    "labs/command-line/index.html",
+    "labs/opencode/index.html",
     "",
+    true,
     true
   ],
   [
@@ -48,6 +51,7 @@ const activities = [
     "",
     "labs/project-groups/index.html",
     "",
+    true,
     true
   ],
   [
@@ -58,6 +62,7 @@ const activities = [
     "",
     "lectures/next-token/index.html",
     "",
+    true,
     true
   ],
   [
@@ -68,6 +73,7 @@ const activities = [
     "",
     "labs/next-token/index.html",
     "",
+    true,
     true
   ],
   [
@@ -127,14 +133,17 @@ const activities = [
   [
     8,
     "09:00",
-    "09:30",
-    "Version Control",
-    ""
+    "10:00",
+    "Working with Agents Lab",
+    "",
+    "labs/working-with-agents/index.html",
+    "",
+    true
   ],
   [
     8,
-    "09:30",
-    "10:30",
+    "10:00",
+    "11:00",
     "Agents and Tools Lab",
     "",
     "labs/agents/index.html",
@@ -158,15 +167,8 @@ const activities = [
   [
     11,
     "10:30",
-    "11:00",
-    "Alignment",
-    ""
-  ],
-  [
-    11,
-    "11:00",
     "12:00",
-    "Server",
+    "Webapps/Servers",
     ""
   ],
   [
@@ -175,9 +177,23 @@ const activities = [
     "12:00",
     "Group Feedback Session",
     "",
-    "labs/partner-feedback/index.html",
+    "labs/group-feedback/index.html",
     "",
     true
+  ],
+  [
+    13,
+    "09:00",
+    "09:30",
+    "Model Training",
+    ""
+  ],
+  [
+    13,
+    "09:30",
+    "10:00",
+    "Alignment",
+    ""
   ],
   [
     15,
@@ -230,7 +246,7 @@ const assignments = [
     true
   ],
   [
-    12,
+    13,
     "",
     "",
     "Community Partner Followup",

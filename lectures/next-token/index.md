@@ -1,5 +1,6 @@
 ---
 title: Probability and Next Tokens
+finalized: true
 sessions:
 - date: '2027-01-05'
   start: '09:30'

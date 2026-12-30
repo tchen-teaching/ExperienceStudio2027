@@ -17,7 +17,7 @@ Edit Markdown, then rebuild and refresh the browser. Each page has a Markdown fi
 - Add a numeric `gradescope:` assignment ID to the YAML header of a lab or homework page to show its submission link. The course URL is set in `build.py`.
 - Homework pages live in `hw/`. Edit the Markdown files and link them from the HW row in `events.yml` with `assignment: true` and a path such as `page: hw/feasibility-research.md`.
 - `labs/index.md` introduces the automatically numbered list of labs.
-- The `labs/*/index.md` files contain the handouts and their calendar entries. Edit `templates/lab-reminder.md` to change the AI reminder shared by all numbered labs.
+- The `labs/*/index.md` files contain the handouts and their calendar entries.
 
 To reserve blank space on a printed worksheet, put `{: .answer style="--answer-space: 3cm"}` immediately below a question without a blank line. Adjust the length for each question. The web layout stays unchanged.
 
@@ -39,6 +39,8 @@ For a separate copy without speaker notes or Markdown sources, run `uv run build
 
 ## Calendar and handouts
 
+Add `finalized: true` beside `title` in a lab or lecture’s YAML header, or on an entry in `events.yml` for homework and other events. Rebuild to show a small ✓ beside the title in both calendar and list views, including on the published site. Omit the flag or set it to `false` to remove the mark.
+
 Each lab or discussion has its own folder. Create `labs/agent-review/index.md` to build `labs/agent-review/index.html`. Keep images and other files alongside the Markdown. Here is an example using the open Thursday morning.
 
 ```markdown
@@ -59,7 +61,7 @@ Write the task here.
 Share one example that passed and one that failed.
 ```
 
-Set the top-level `title` once. The calendar, popup, lab index and handout all use it. Each entry under `sessions` supplies the Shanghai date, times and optional popup description. For a multi-block lab, add another entry to the same list. An optional `topic` distinguishes the blocks under the shared title. Lab numbers follow the first session chronologically. Use plain text in metadata and Markdown in the body. The template adds the course’s AI-use reminder.
+Set the top-level `title` once. The calendar, popup, lab index and handout all use it. Each entry under `sessions` supplies the Shanghai date, times and optional popup description. For a multi-block lab, add another entry to the same list. An optional `topic` distinguishes the blocks under the shared title. Lab numbers follow the first session chronologically. Use plain text in metadata and Markdown in the body.
 
 Set `direct: true` at the top level to link every calendar block straight to the handout. Omit it or set `direct: false` to show the description popup first.
 

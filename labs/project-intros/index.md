@@ -19,8 +19,8 @@ sessions:
 
 ### Week 2
 
-- **Tue, Jan 12** *In class*: [Pair up with another group](../partner-feedback/index.html) and try each other’s projects (10am–12pm). <br> *HW*: [Follow up with your community partner](../../hw/community-partner-followup.html).
-- **Wed, Jan 13** Use Tuesday’s feedback to make and test a change.
+- **Tue, Jan 12** *In class*: [Group feedback session](../group-feedback/index.html) (10am–12pm). We’ll likely do a few rounds so you can show your work to different groups and try their projects.
+- **Wed, Jan 13** *HW*: [Follow up with your community partner](../../hw/community-partner-followup.html) (by Wednesday evening).
 - **Fri, Jan 15** *In class*: Give your final demo. Show what changed after the follow-up and explain what each person contributed.
 
 ## Projects {#projects}

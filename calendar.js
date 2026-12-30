@@ -15,7 +15,7 @@ function clock(time, suffix = true) {
     (suffix ? (+h < 12 ? ' am' : ' pm') : '');
 }
 
-function eventButton([date, start, end, title, description, lab, topic, direct], weekday, assignment = false) {
+function eventButton([date, start, end, title, description, lab, topic, direct, finalized], weekday, assignment = false) {
   const hasDetails = description || lab;
   const button = document.createElement(direct ? 'a' : hasDetails ? 'button' : 'div');
   const duration = start ? minutes(end) - minutes(start) : 0;
@@ -40,6 +40,11 @@ function eventButton([date, start, end, title, description, lab, topic, direct],
     if (i) label.append('/', document.createElement('wbr'));
     label.append(part);
   });
+  if (finalized) {
+    label.classList.add('finalized');
+    label.title = 'Finalized';
+    button.setAttribute('aria-label', button.getAttribute('aria-label') + ', finalized');
+  }
   const time = document.createElement('span');
   time.textContent = range;
   button.append(label);

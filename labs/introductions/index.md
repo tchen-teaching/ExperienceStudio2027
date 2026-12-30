@@ -1,6 +1,7 @@
 ---
 title: Introduction Activity
 kind: discussion
+finalized: true
 direct: true
 sessions:
 - date: '2027-01-04'

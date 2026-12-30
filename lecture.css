@@ -54,6 +54,12 @@ body { background: white }
 .actions button:disabled { opacity: .45; cursor: default }
 .actions small { margin-left: auto }
 .page :is(h1,h2,h3,p,blockquote,ol,ul) { margin: 0 }
+.page > ul { font-size: .9em }
+.page ul > li { position: relative; list-style: none }
+.page ul > li::before {
+  content: ""; position: absolute; left: -.65em; top: .5lh; transform: translateY(-50%);
+  width: .19em; height: .19em; border-radius: 50%; background: currentColor;
+}
 .page > :is(p,h2,h3) + ul { margin-top: max(-.7em, 4px - var(--slide-gap)) }
 .page blockquote { margin-block: 8px }
 .page:has(> :nth-child(5)) { --slide-gap: 22px }
