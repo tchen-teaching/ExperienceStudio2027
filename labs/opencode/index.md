@@ -41,7 +41,7 @@ Find a website article about something recent. For instance a news article or a 
     - When might you prefer to put something in `AGENTS.md` vs using the chat?
 
 
-### Experiment D (skills)
+### Experiment D (skills) {.worksheet-page}
 
 1. Open a chat and type `@skill-creator` and then press tab or enter to select this skill.
 Then type `make a new skill for this project called summarize, but leave it a template for me to fill in`.

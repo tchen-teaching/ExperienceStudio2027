@@ -17,119 +17,41 @@
         <a class="course" href="../../index.html">AI Thinking <em>from user to builder</em><span class="term">J-Term 2027</span></a>
         <h1>Probability and Next Tokens</h1>
       </div>
-      <aside class="notes"><p><strong>0–1 min</strong></p>
-<p>Yesterday you ran the same prompt several times. Did anyone get exactly the same summary each time? Keep one difference in mind.</p></aside>
+
     </section>
-    <section class="question"><div class="page"><p>What comes to mind when you hear the word <em>probabilistic</em>?</p></div><aside class="notes"><p><strong>1–2 min</strong></p>
-<ul>
-<li>Take two answers. If someone says “unpredictable,” ask whether they could still predict which answers will show up more often.</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>Week 2 Monday, slide 3.</li>
-</ul></aside></section>
+    <section class="question"><div class="page"><p>What comes to mind when you hear the word <em>probabilistic</em>?</p></div></section>
 <section class="split"><div class="page"><h2>Rolling a die</h2>
 <p>If we roll a fair die 60 times, how many times do you expect to get a 3?</p>
 <p>What if we get a 3 only 8 times?</p>
-<p><img alt="A die with three red dots on top" src="images/die.svg" /></p></div><aside class="notes"><p><strong>2–4 min</strong></p>
-<ul>
-<li>Ask for a prediction before doing the arithmetic. Each roll has a 1 in 6 chance of a 3. We expect 10 threes in 60 rolls.</li>
-<li>We observed 8 out of 60 in this example. What fraction should we report if someone asks what happened? Would you change your prediction for the next roll?</li>
-<li>Probabilities of events are associated with the relative frequencies of outcomes.</li>
-</ul>
-<p><strong>Sources</strong></p>
-<ul>
-<li>Week 2 Monday, slides 4 and 8.</li>
-</ul></aside></section>
+<p><img alt="A die with three red dots on top" src="images/die.svg" /></p></div></section>
 <section class="standard"><div class="page"><h2>Ask the LLM</h2>
 <blockquote>
 <p>What is your favorite number from 0-9?</p>
 </blockquote>
-<div id="favorites"></div></div><aside class="notes"><p><strong>4–6 min</strong></p>
-<ul>
-<li>Ask students to call out their answers. Type each digit as you hear it. Backspace undoes the last entry.</li>
-<li>Do you expect each one to come up 1/10 of the time? What would you expect to see if we repeated this with another class?</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>Week 3 Wednesday, slides 2–3.</li>
-</ul></aside></section>
-<section class="question"><div class="page"><p>Random does not mean all outcomes are <em>equally likely</em>.</p></div><aside class="notes"><p><strong>6–8 min</strong></p>
-<ul>
-<li>Imagine a bag with nine slips marked 7 and one marked 4. Draw a slip, put it back and shake the bag. What would you predict? Could you draw 7 three times in a row?</li>
-<li>The bag is an example. We haven’t measured the model’s preferences. Three identical answers alone wouldn’t settle whether it samples.</li>
-</ul>
-<p><strong>Sources</strong></p>
-<ul>
-<li>Week 3 Wednesday, slide 3. Week 2 Monday, slide 5.</li>
-</ul></aside></section>
+<div id="favorites"></div></div></section>
+<section class="question"><div class="page"><p>Random does not mean all outcomes are <em>equally likely</em>.</p></div></section>
 <section class="standard"><div class="page"><h2>Next letter prediction</h2>
 <p>Guess the next character (A–Z or ␣ for a space).</p>
 <div id="letters" data-start="There is no " data-answer="reverse on a motorcycle">
   <p class="debrief" hidden>What does this tell us about language?</p>
-</div></div><aside class="notes"><p><strong>8–12 min</strong></p>
-<ul>
-<li>Ask for one character at a time. Type each guess. Space or underscore guesses a space. The number under each character counts mistakes at that position. Backspace undoes the last action.</li>
-<li>Press Enter to reveal a difficult character. Compare the guesses after “no” with those after “motor”. The discussion question appears when you finish the sentence.</li>
-<li>The goal is to predict the wording of a particular passage. Whether the claim holds for every motorcycle is a separate question.</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>Week 3 Wednesday, slides 8–9.</li>
-</ul></aside></section>
+</div></div></section>
 <section class="figure"><div class="page"><h2>Language is Structured</h2>
 <p><img alt="Shannon’s passage with a guess count beneath each character. Many counts are 1." src="images/shannon.png" /></p>
-<p><small>Claude Shannon, <em>Prediction and Entropy of Printed English</em> (1951)</small></p></div><aside class="notes"><p><strong>12–14 min</strong></p>
-<ul>
-<li>Point to the 5 under R in THERE, then to the run of 1s near the end of MOTORCYCLE. Each number counts guesses for the character above it.</li>
-<li>Ask what would happen if we chose each letter and space uniformly at random. With 27 choices, a first guess would succeed about 1 time in 27.</li>
-</ul>
-<p><strong>Sources</strong></p>
-<ul>
-<li>Week 3 Wednesday, slide 10. Original scan from the lecture.</li>
-<li><a href="https://fizyka.umk.pl/~milosz/KKK/shannon-1951.pdf#page=6">Claude Shannon, 1951, pp. 56–57, example 9</a>.</li>
-</ul></aside></section>
+<p><small>Claude Shannon, <em>Prediction and Entropy of Printed English</em> (1951)</small></p></div></section>
 <section class="standard"><div class="page"><h2>What comes next?</h2>
 <blockquote>
 <p>The capital of France is …</p>
 </blockquote>
-<p>It's pretty clear what the possible next words are..</p></div><aside class="notes"><p><strong>14–17 min</strong></p>
-<ul>
-<li>Collect a vote, then ask for a sentence in which “a” makes sense. For instance, “The capital of France is a city on the Seine.”</li>
-<li>Ask what changes if you add “a”. Who changed their prediction and why? The probabilities depend on what came before. We call these conditional probabilities.</li>
-<li>A language model assigns a probability to each possible next token. Together those probabilities add up to 1.</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>Week 4 Monday, slide 8.</li>
-</ul></aside></section>
+<p>It's pretty clear what the possible next words are..</p></div></section>
 <section class="standard"><div class="page"><h2>Next-token prediction</h2>
 <p>LLMs essentially try to predict the next word in a sequence, repeatedly.<sup>*</sup></p>
 <div id="prediction" data-prompt="The capital of France is"></div>
 
-<p><small><sup>*</sup> actually, it predicts something called tokens (next slide).</small></p></div><aside class="notes"><p><strong>17–19 min</strong></p>
-<ul>
-<li>Pause after “a” joins the input. Which word would you predict now? Step through the next round. Each time, the model uses the entire sequence so far, including its own output. This is called autoregressive generation.</li>
-<li>The animation replays one possible sequence with illustrative probabilities.</li>
-<li>The first sentence is shorthand. Tokens typically include common words, characters like space, new line, tab, parts of words, and special symbols.</li>
-<li>The model learns patterns from examples of text during training. When we use it, it computes a distribution over its vocabulary given the text so far.</li>
-</ul>
-<p><strong>Sources</strong></p>
-<ul>
-<li>Week 4 Monday, slides 2 and 13.</li>
-</ul></aside></section>
+<p><small><sup>*</sup> actually, it predicts something called tokens (next slide).</small></p></div></section>
 <section class="standard"><div class="page"><h2>Tokenization</h2>
 <p>So far, we’ve been stating things in terms of <em>next word prediction</em>. There are too many words!</p>
 <p>In practice, we actually use <strong>tokens</strong>. These are the base elements that make up the vocabulary.</p>
-<p>Tokens can include common words, parts of words, spaces, newlines, tabs and special symbols.</p></div><aside class="notes"><p><strong>19–21 min</strong></p>
-<ul>
-<li>Ask how a model with one entry per word would handle a name it had never seen. Smaller pieces let it build unfamiliar words. Some tokens also have special roles, like marking the end of a message.</li>
-<li>Ask whether one token per word would work for a model that handles many languages.</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>Week 4 Monday, slide 13.</li>
-</ul></aside></section>
+<p>Tokens can include common words, parts of words, spaces, newlines, tabs and special symbols.</p></div></section>
 <section class="standard"><div class="page"><h2>Tokenization continued</h2>
 <div class="vocab-counts">
   <p><strong>≈375,000</strong> entries in <span lang="zh">《汉语大词典》</span></p>
@@ -139,25 +61,25 @@
 
 <div class="token-comparison">
   <p><b>4 words</b><span lang="zh">我 / 喜欢 / 吃 / 小笼包</span></p>
-  <p class="fragment"><b>5 tokens</b><span lang="zh">我喜欢 / 吃 / 小 / 笼 / 包</span></p>
-</div></div><aside class="notes"><p><strong>21–24 min</strong></p>
-<ul>
-<li>“I like eating xiaolongbao.” Ask how students would divide this sentence into words. The first row shows one natural reading.</li>
-<li>Could the model give every entry in either dictionary its own token? DeepSeek shares one vocabulary across Chinese, English and other languages, as well as punctuation and code.</li>
-<li>Ask for a token count, then press Space. DeepSeek groups 我 and 喜欢 together, but splits 小笼包 into three tokens. Ask whether you could predict the number of tokens just by counting characters.</li>
-<li>The dictionaries use different criteria for entries. Both include phrases, so these figures illustrate scale rather than a total word count for either language. The tokenizer has 128,000 base entries and 1,280 additional distinct IDs. The sentence count excludes chat formatting and special tokens.</li>
-</ul>
-<p><strong>Sources</strong></p>
-<ul>
-<li><a href="https://lib.gznc.edu.cn/info/1022/2693.htm">Guizhou Education University Library, 《汉语大词典》 database</a></li>
-<li><a href="https://corp.oup.com/news/new-to-the-oxford-english-dictionary-september-2026/">Oxford University Press, September 2026 OED update</a></li>
-<li><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/tokenizer.json">DeepSeek V4.1 Flash tokenizer</a>. Verified with Hugging Face Tokenizers 0.22.1 using <code>encode("我喜欢吃小笼包", add_special_tokens=False)</code>.</li>
-</ul></aside></section>
+<template data-pause></template>  <p><b>5 tokens</b><span lang="zh">我喜欢 / 吃 / 小 / 笼 / 包</span></p>
+</div></div></section>
   </div>
 </div>
 <script src="../../vendor/reveal/reveal.js"></script>
 <script src="../../vendor/reveal/notes.js"></script>
 <script>
+// Give each group a shared Reveal step without changing the slide layout.
+for (const page of document.querySelectorAll('.slides .page')) {
+  page.querySelectorAll('[data-pause]').forEach((pause, step) => {
+    let block = pause.nextElementSibling;
+    while (block && !block.hasAttribute('data-pause')) {
+      block.classList.add('fragment');
+      block.dataset.fragmentIndex = step;
+      block = block.nextElementSibling;
+    }
+    pause.remove();
+  });
+}
 Reveal.initialize({
   width: 1280, height: 720, margin: 0, center: false, hash: true,
   transition: 'none', backgroundTransition: 'none', controls: false,

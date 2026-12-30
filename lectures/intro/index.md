@@ -5,8 +5,6 @@ sessions:
 - date: '2027-01-04'
   start: '14:00'
   end: '14:30'
-opening: |
-  30 minutes
 ---
 
 

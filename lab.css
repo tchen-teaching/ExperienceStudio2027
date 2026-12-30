@@ -1,6 +1,6 @@
 header { border-bottom: 1px solid var(--line) }
 .handout { width: min(89%, 730px); margin: 48px auto 80px }
-.lab-tag, .session-times, .lab-list div { font-size: 15px; color: var(--muted) }
+.lab-tag, .session-times, .handout-row { font-size: 15px; color: var(--muted) }
 .lab-tag { text-transform: uppercase; font-weight: 700; letter-spacing: .08em; color: var(--red) }
 .handout h1 { margin: 10px 0 14px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); font: 900 clamp(32px, 5vw, 52px)/1.08 Lato, sans-serif; letter-spacing: -.035em }
 .instructions { font: 19px/1.4 Vollkorn, Georgia, serif; font-variant-numeric: lining-nums; overflow-wrap: anywhere }
@@ -18,7 +18,10 @@ blockquote { margin: 16px 0; padding: 14px 18px; background: var(--tint); border
 .lab-list { list-style: none; padding: 0 !important }
 .lab-list li { border-top: 1px solid var(--line); padding-block: 18px }
 .lab-list a { font-size: 21px; font-weight: 700 }
-.lab-list div { margin-top: 6px }
+.lab-title { display: flex; align-items: center; gap: 12px }
+.lab-title > a { min-width: 0; overflow-wrap: anywhere }
+.lab-list .handout-links a:is(.pdf-link, .submission-link) { width: 44px; height: 44px }
+.lab-list .handout-links svg { width: 28px; height: 28px }
 @media print {
   @page { margin: 2cm }
   header { display: none }
@@ -26,7 +29,7 @@ blockquote { margin: 16px 0; padding: 14px 18px; background: var(--tint); border
   .handout { margin: 0; width: 100% }
   .handout h1 { font-size: 22pt; margin: 4pt 0; padding-bottom: 4pt }
   .session-times, .lab-tag { font-size: 10pt }
-  .session-times::after {
+  .handout > .handout-row .session-times::after {
     content: 'Names:';
     display: block;
     margin-top: 4mm;
@@ -46,19 +49,40 @@ blockquote { margin: 16px 0; padding: 14px 18px; background: var(--tint); border
   .handout h1 { font-size: 20pt }
 }
 
-.handout .slides-link + .submission-link { margin-left: 16px }
-.handout a:is(.slides-link, .submission-link) { display: inline-block; margin-top: 8px; font: 700 16px Lato, sans-serif }
-@media print { .handout a:is(.slides-link, .submission-link) { display: none } }
+@media screen {
+  .handout h1:has(+ .handout-row) { margin-bottom: 8px }
+  .handout-row + .instructions { margin-top: 18px }
+}
+.handout-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px }
+.date-dot { margin-inline: .5em }
+@media screen and (max-width: 560px) {
+  .handout-zone { display: block }
+  .handout-zone .date-dot { display: none }
+}
+.handout-links { display: flex; align-items: center; gap: 4px; margin-left: auto }
+.handout .handout-links a { font: 700 15px Lato, sans-serif }
+.handout-links a:is(.pdf-link, .submission-link) {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 6px;
+}
+.handout-links svg {
+  width: 21px; height: 21px; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.handout-links a:is(:hover, :focus-visible) { background: var(--tint) }
+@media print { .handout-row { display: block } .handout-links { display: none } }
 
-.lab-download { display: inline-block; font: 700 18px Lato; margin-bottom: 14px }
-.lab-download + h2 { margin-top: 8px }
+.notebook-links {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px;
+  font: 700 15px/1.4 Lato, sans-serif; color: var(--muted);
+}
+.notebook-links + h2 { margin-top: 20px }
 .instructions table { width: 100%; border-collapse: collapse; margin: 16px 0; font: 16px/1.35 Lato, sans-serif }
 .instructions :is(td, th) { text-align: left; border: 1px solid var(--line); padding: 8px }
 .instructions th { background: var(--tint) }
 .instructions td { height: 2.6em }
 .instructions td:empty { min-width: 16% }
 @media print {
-  .lab-download { display: none }
+  .notebook-links { display: none }
   .worksheet-page { break-before: page }
   .instructions table { font-size: 10pt; margin: 7pt 0; break-inside: avoid }
   .instructions :is(td, th) { padding: 3pt; border-color: #999 }
@@ -108,4 +132,22 @@ blockquote { margin: 16px 0; padding: 14px 18px; background: var(--tint); border
 
 @media print {
   .instructions:has(.next-token) td { height: 8mm }
+}
+
+.chat-flow {
+  display: grid; grid-template-columns: auto 1fr auto 1fr auto; align-items: center;
+  gap: .45em; margin: 1em 0; font: 700 clamp(11px, 2.5vw, 16px)/1.2 Lato, sans-serif;
+  break-inside: avoid; color: var(--ink);
+}
+.chat-flow b { padding: .75em .45em; border: 1px solid; text-align: center }
+.chat-arrows { display: grid; gap: 2.7em }
+.chat-arrows i { border-top: 1.5px solid; position: relative }
+.chat-arrows i::after {
+  content: ''; position: absolute; right: 0; top: -1px; width: .45em; height: .45em;
+  border: solid; border-width: 1.5px 1.5px 0 0; transform: translateY(-50%) rotate(45deg);
+}
+.chat-arrows i + i { transform: rotate(180deg) }
+@media print {
+  .chat-flow { font-size: 10pt; margin: 7mm 0 }
+  .chat-arrows { gap: 14mm }
 }

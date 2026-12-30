@@ -1,10 +1,11 @@
 # /// script
 # requires-python = ">=3.9"
-# dependencies = ["Markdown==3.10.2", "PyYAML==6.0.3"]
+# dependencies = ["Markdown==3.10.2", "PyYAML==6.0.3", "playwright==1.58.0"]
 # ///
 """Build all course pages and the calendar. Run with uv run build.py."""
 import argparse
 from datetime import date
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -31,8 +32,69 @@ def submission_link(meta):
         return ''
     if not re.fullmatch(r'[0-9]+', assignment):
         raise ValueError(f"{meta['title']}: expected a numeric Gradescope assignment ID")
-    return (f'<a class="submission-link" href="{GRADESCOPE}/assignments/{assignment}">'
-            'Submit on Gradescope</a>')
+    return (f'<a class="submission-link" title="Gradescope" aria-label="Gradescope" href="{GRADESCOPE}/assignments/{assignment}">'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-5m5 5V7m5 9V4m5 12V9"/></svg></a>')
+
+
+def pdf_filename(source):
+    name = source.parent.name if source.stem == 'index' else source.stem
+    return f'{name}.pdf'
+
+
+def pdf_link(source, root):
+    return (f'<a class="pdf-link" href="{root}pdfs/{pdf_filename(source)}" download '
+            'title="Download PDF" aria-label="Download PDF">'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>')
+
+
+def export_pdfs(output, sources):
+    """Reuse the exact printed files until their page or print assets change."""
+    directory = output / 'pdfs'
+    directory.mkdir(exist_ok=True)
+    cache = ROOT / 'pdfs' / 'manifest.json'
+    previous = json.loads(cache.read_text()) if cache.exists() else {}
+    assets = sha256(b'A4-v1')
+    for path in [output / css for css in ('style.css', 'lab.css', 'class-tools.css')] + sorted((output / 'fonts').glob('*.woff2')):
+        assets.update(path.read_bytes())
+    current = {}
+    pending = []
+    for source in sources:
+        html = output / source.relative_to(ROOT).with_suffix('.html')
+        pdf = directory / pdf_filename(source)
+        if pdf.name in current:
+            raise ValueError(f'Duplicate handout name: {pdf.name}')
+        digest = assets.copy()
+        digest.update(html.read_bytes())
+        current[pdf.name] = digest.hexdigest()
+        saved = cache.parent / pdf.name
+        if previous.get(pdf.name) == current[pdf.name] and saved.is_file():
+            if saved != pdf:
+                copyfile(saved, pdf)
+        else:
+            pending.append((html, pdf))
+
+    if pending:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(channel='chrome')
+            page = browser.new_page()
+            page.emulate_media(media='print')
+            for html, pdf in pending:
+                page.goto(html.as_uri())
+                page.evaluate('document.fonts.ready')
+                # Keep links in printed worksheets usable away from the build machine.
+                page.evaluate("""base => {
+                    for (const a of document.querySelectorAll('a[href]')) {
+                        const href = a.getAttribute('href');
+                        if (!href.startsWith('#')) a.href = new URL(href, base);
+                    }
+                }""", 'https://courses.chen.pw/ExperienceStudio2027/' + html.relative_to(output).as_posix())
+                data = page.pdf(format='A4', print_background=True)
+                pdf.write_bytes(data)
+            browser.close()
+    if output == ROOT:
+        cache.write_text(json.dumps(current, indent=2, sort_keys=True) + '\n')
+    print(f'{len(current)} handout PDFs ({len(pending)} regenerated).')
 
 
 def read_yaml(text):
@@ -127,9 +189,32 @@ class CourseSections(markdown.treeprocessors.Treeprocessor):
             column = ET.SubElement(section, 'div')
 
 
+class SlidePauses(markdown.preprocessors.Preprocessor):
+    """Separate pause markers from nearby blocks after fenced code is protected."""
+    def run(self, lines):
+        return ['\n<div data-pause></div>\n' if line.strip() == r'\pause' else line
+                for line in lines]
+
+
+class BulletFragments(markdown.treeprocessors.Treeprocessor):
+    """Reveal the marker with the text when Markdown wraps a bullet in a paragraph."""
+    def run(self, root):
+        for item in root.iter('li'):
+            if len(item) != 1 or item[0].tag != 'p':
+                continue
+            paragraph = item[0]
+            if paragraph.get('class') == 'fragment':
+                item.set('class', paragraph.attrib.pop('class'))
+                if 'data-fragment-index' in paragraph.attrib:
+                    item.set('data-fragment-index', paragraph.attrib.pop('data-fragment-index'))
+
+
 def lecture(path, course, meta, body, public):
     title = escape(meta['title'])
     slides = []
+    md = markdown.Markdown(extensions=EXTENSIONS)
+    md.preprocessors.register(SlidePauses(md), 'slide_pauses', 24)
+    md.treeprocessors.register(BulletFragments(md), 'bullet_fragments', 5)
     def notes(text):
         if public:
             return ''
@@ -143,7 +228,10 @@ def lecture(path, course, meta, body, public):
             if marker not in ('{.question}', '{.split}', '{.figure}'):
                 raise ValueError(f'{path}: unknown slide layout {marker}')
             layout = marker[2:-1]
-        html = markdown.markdown(text.strip(), extensions=EXTENSIONS)
+        html = md.reset().convert(text.strip())
+        # Preserve single line breaks in transcripts and keep paused bullets in one list.
+        html = re.sub(r'\n*<div data-pause></div>\n*', '\n<template data-pause></template>', html)
+        html = html.replace('</ul>\n<template data-pause></template><ul>', '\n<template data-pause></template>')
         slides.append(f'<section class="{layout}"><div class="page">{html}</div>{notes(cue)}</section>')
 
     script = ''
@@ -172,7 +260,7 @@ def build(output=ROOT):
                   'vendor/reveal/*.css', 'vendor/reveal/*.js', 'vendor/reveal/LICENSE',
                   'lectures/*/index.js', 'lectures/*/images/*.svg',
                   'lectures/next-token/images/shannon.png', 'labs/next-token/tokenizers.ipynb',
-                  'labs/next-token/qwen.ipynb']
+                  'labs/next-token/qwen-predict.ipynb']
         for pattern in assets:
             for source in ROOT.glob(pattern):
                 target = output / source.relative_to(ROOT)
@@ -187,15 +275,24 @@ def build(output=ROOT):
     pages = {ROOT / 'index.md': render('home', **course, gradescope=GRADESCOPE, content=md.convert(body))}
     shared = dict(course=course['title'], code=course['code'], term=course['term'])
 
+    calendar_rows = read_yaml((ROOT / 'events.yml').read_text(encoding='utf8'))
+    pdf_sources = []
     for path in [*ROOT.glob('*.md'), *ROOT.glob('hw/*.md')]:
         if path.name in ('README.md', 'index.md') or not path.read_text(encoding='utf8').startswith('---\n'):
             continue
         meta, body = read_page(path)
-        pages[path] = render('page', **shared, submission=submission_link(meta), title=escape(meta['title']),
+        submission = submission_link(meta)
+        if path.parent == ROOT / 'hw':
+            pdf_sources.append(path)
+            submission = submission + pdf_link(path, '../')
+            due = next((row['date'] for row in calendar_rows if row.get('page') == path.relative_to(ROOT).as_posix()), None)
+            label = date.fromisoformat(due).strftime('Due %a, %b %d').replace(' 0', ' ') if due else ''
+            submission = f'<div class="handout-row"><span>{label}</span><div class="handout-links">{submission}</div></div>'
+        pages[path] = render('page', **shared, submission=submission, title=escape(meta['title']),
                              root='' if path.parent == ROOT else '../',
                              content=markdown.markdown(body, extensions=EXTENSIONS))
 
-    rows = read_yaml((ROOT / 'events.yml').read_text(encoding='utf8'))
+    rows = calendar_rows
     events, assignments = [], []
     for row in rows:
         target = assignments if row.get('assignment') == 'true' else events
@@ -244,12 +341,13 @@ def build(output=ROOT):
 
     links = []
     for rows, path, title, body, kind, slides, submission in sorted(handouts):
+        pdf_sources.append(path)
         filename = path.with_suffix('.html').relative_to(LABS).as_posix()
         times = []
         for day, start, end, _, _, _, topic in rows:
             weekday = date(2027, 1, day).strftime('%a')
-            label = f' · {escape(topic)}' if topic else ''
-            times.append(f'{weekday}, Jan {day} · {start}–{end}{label}')
+            label = f'<span class="date-dot">·</span>{escape(topic)}' if topic else ''
+            times.append(f'{weekday}, Jan {day}<span class="date-dot">·</span>{start}–{end}{label}')
         subtitle = '<br>'.join(times)
         tag = 'Discussion' if kind == 'discussion' else 'Class activity'
         def slide_link(root):
@@ -258,13 +356,15 @@ def build(output=ROOT):
             return f'<a class="slides-link" href="{root}lectures/{slides}/index.html">Lecture slides</a>'
         if kind == 'lab':
             tag = f'Lab {len(links) + 1}'
-            links.append(f'<li><a href="{filename}">{tag} · {escape(title)}</a><div>{subtitle}</div>{slide_link("../")}{submission}</li>')
+            links.append(f'<li><div class="lab-title"><a href="{filename}">{tag} · {escape(title)}</a>'
+                         f'<div class="handout-links">{slide_link("../")}{submission}{pdf_link(path, "../")}</div>'
+                         f'</div><div class="session-times">{subtitle}</div></li>')
         instructions = markdown.markdown(body, extensions=EXTENSIONS)
         instructions_class = 'instructions numbered-lab' if kind == 'lab' else 'instructions'
         pages[path] = render('lab', **shared, root='../../', title=escape(title), content=f"""
       <div class="lab-tag">{tag} · {course['term']}</div>
       <h1>{escape(title)}</h1>
-      <div class="session-times">{subtitle} · {course['timezone']}</div>{slide_link("../../")}{submission}
+      <div class="handout-row"><div class="session-times">{subtitle}<span class="handout-zone"><span class="date-dot">·</span>{course['timezone']}</span></div><div class="handout-links">{slide_link("../../")}{submission}{pdf_link(path, "../../")}</div></div>
       <div class="{instructions_class}">{instructions}</div>""".strip())
 
     meta, body = read_page(index)
@@ -316,6 +416,7 @@ def build(output=ROOT):
         + 'const gridStarts = ' + json.dumps(GRID_STARTS) + ';\n'
         + 'const assignments = ' + json.dumps(assignments, ensure_ascii=False, indent=2) + ';\n',
         encoding='utf8')
+    export_pdfs(output, pdf_sources)
     print(f'Built {len(pages)} pages and {len(events) + len(assignments)} calendar entries.')
 
 

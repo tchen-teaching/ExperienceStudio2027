@@ -23,8 +23,13 @@
 <main class="handout">
   <div class="lab-tag">Lab 2 · J-Term 2027</div>
       <h1>Next Token Lab</h1>
-      <div class="session-times">Tue, Jan 5 · 10:00–10:45 · Shanghai time</div><a class="submission-link" href="https://www.gradescope.com/courses/1469417/assignments/9273138">Submit on Gradescope</a>
-      <div class="instructions numbered-lab"><p><a class="lab-download" href="tokenizers.ipynb" download>1. Tokenizers ↓</a> &nbsp; <a class="lab-download" href="qwen.ipynb" download>2. Next-token probabilities ↓</a></p>
+      <div class="handout-row"><div class="session-times">Tue, Jan 5<span class="date-dot">·</span>10:00–10:45<span class="handout-zone"><span class="date-dot">·</span>Shanghai time</span></div><div class="handout-links"><a class="submission-link" title="Gradescope" aria-label="Gradescope" href="https://www.gradescope.com/courses/1469417/assignments/9273138"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-5m5 5V7m5 9V4m5 12V9"/></svg></a><a class="pdf-link" href="../../pdfs/next-token.pdf" download title="Download PDF" aria-label="Download PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div>
+      <div class="instructions numbered-lab"><div class="notebook-links">
+  <span>Notebooks</span>
+  <a href="tokenizers.ipynb" download>tokenizers.ipynb</a>
+  <a href="qwen-predict.ipynb" download>qwen-predict.ipynb</a>
+</div>
+
 <h2>Tokenizers</h2>
 <p>Open <code>tokenizers.ipynb</code> in <a href="https://colab.research.google.com/">Google Colab</a> (<strong>File → Upload notebook</strong>, default CPU) or in your local Jupyter environment. 
 Run the setup cells with <strong>Shift + Enter</strong>. 
@@ -32,30 +37,25 @@ If you're using Colab you can use Gemini for help with the code.
 Otherwise use an AI on your device.</p>
 <h3>Where would you split it?</h3>
 <p>Try the GPT-2 example. Change <code>Paris</code> to <code>Pris</code>. What changed in each of the two lists?</p>
-<p>Mark your guesses on paper with <code>|</code> between tokens. The symbol <code>␣</code> stands for a space.</p>
+<p>Draw a vertical line directly on each example wherever you think one token ends and the next begins. The symbol <code>␣</code> stands for a space.</p>
 <table>
 <thead>
 <tr>
 <th>Text</th>
-<th>Your guess</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>Shanghai</code></td>
-<td></td>
 </tr>
 <tr>
 <td><code>␣Shanghai</code></td>
-<td></td>
 </tr>
 <tr>
 <td><code>I study in Shanghai.</code></td>
-<td></td>
 </tr>
 <tr>
 <td><code>我在上海学习。</code></td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -101,14 +101,13 @@ Otherwise use an AI on your device.</p>
 </table>
 <p class="answer" style="--answer-space: 11mm">What surprised you? If two counts match, did the tokens split in the same places?</p>
 <h2 class="worksheet-page next-token">Next Token</h2>
-<p>Switch who’s at the keyboard. Open <code>qwen.ipynb</code> in Colab or locally and run the setup cells. While Qwen loads, write your guesses in the table below. Use <code>␣</code> to show any spaces.</p>
-<h3>2A. What comes next?</h3>
+<p>Switch who’s at the keyboard. Open <code>qwen-predict.ipynb</code> in Colab or locally and run the setup cells. While Qwen loads, write your guess for the next token directly after each prompt. Use <code>␣</code> to show any spaces.</p>
+<h3>What comes next?</h3>
 <p>For the second prompt, leave a space after <code>is</code>. Treat Freedonia as a made-up country.</p>
 <table>
 <thead>
 <tr>
 <th>Prompt</th>
-<th>Your guess</th>
 <th>Top token</th>
 <th>P(top token)</th>
 </tr>
@@ -118,11 +117,9 @@ Otherwise use an AI on your device.</p>
 <td><code>The capital of France is</code></td>
 <td></td>
 <td></td>
-<td></td>
 </tr>
 <tr>
 <td><code>The capital of France is␣</code></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
@@ -130,13 +127,12 @@ Otherwise use an AI on your device.</p>
 <td><code>The capital of Freedonia is</code></td>
 <td></td>
 <td></td>
-<td></td>
 </tr>
 </tbody>
 </table>
 <p class="answer" style="--answer-space: 11mm">Which prompt gives its most likely token the highest probability? What effect did the space have? If you guessed a whole word, did Qwen treat it as one token?</p>
 <p class="answer" style="--answer-space: 11mm">Add the most likely token to one of your prompts. Write down what you expect next before running <code>show</code> again. Did you get the answer you expected?</p>
-<h3>2B. Your own pairs</h3>
+<h3>Your own pairs</h3>
 <p>Choose a partial sentence stating a fact from some domain you are interested in. For example, <code>The largest mammal is the</code>. Now replace the subject with something nonsensical or that doesn’t exist. For example, <code>The largest reptavian is the</code>.</p>
 <p>Ask your partner to predict which prompt will give the top token a higher probability. Try a second pair if you have time.</p>
 <table>
@@ -161,11 +157,11 @@ Otherwise use an AI on your device.</p>
 </tbody>
 </table>
 <p class="answer" style="--answer-space: 11mm">What is the general outcome? Are there patterns you noticed? Anything unexpected?</p>
-<h3>2C. Predict, sample, append, repeat</h3>
+<h3>Predict, sample, append, repeat</h3>
 <p>Run the sampling cell a few times, one token at a time. Did Qwen always pick the most likely token?</p>
-<h3>2D. Color the continuation</h3>
+<h3>Color the continuation</h3>
 <p class="answer" style="--answer-space: 11mm">Automate the loop. Show the result as a paragraph with each generated token’s color intensity proportional to its probability. Run the same prompt twice and display both paragraphs together. Where did the two versions diverge? How strong was the color there?</p>
-<h3>2E. Tiny edit, big change (optional)</h3>
+<h3>Tiny edit, big change (optional)</h3>
 <p>Can you make Qwen’s continuation go completely off track by changing just one character in the prompt? Show your partner both continuations and see if they can guess the edit.</p>
 <p>If you have extra time, try the temperature experiment.</p></div>
 </main>

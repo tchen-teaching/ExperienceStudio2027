@@ -17,41 +17,24 @@
         <a class="course" href="../../index.html">AI Thinking <em>from user to builder</em><span class="term">J-Term 2027</span></a>
         <h1>The Context Window</h1>
       </div>
-      <aside class="notes"><p><strong>30 minutes</strong></p>
-<p>Yesterday we stopped at a distribution over the next token. How do we go from a base model to the stuff people actually use?</p>
-<p><strong>Sources</strong></p>
-<ul>
-<li>5M, slides 2–7 and 10–16.</li>
-<li>6M, slides 6–9 and 17.</li>
-</ul></aside>
+
     </section>
     <section class="standard"><div class="page"><h2>The base model</h2>
 <p>The base model is a <strong>document completer</strong>.</p>
-<p>At each call, the output is a list of probabilities for the next token.</p></div><aside class="notes"><p><strong>0–2 min</strong></p>
-<ul>
-<li>Go back to yesterday’s example. What did we append to the text after each call? What went into the next call?</li>
-<li>We can reweight the probabilities, e.g. using temperature. A program can also stop generation when it reaches a length limit.</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>5M, slides 2–3.</li>
-</ul></aside></section>
+<p>At each call, the output is a list of probabilities for the next token.</p></div></section>
 <section class="standard"><div class="page"><h2>Example</h2>
 <blockquote>
-<p>What is the capital of France?</p>
+<p><code>What is the capital of France?</code></p>
 </blockquote>
-<p class="fragment">The capital of France is Paris.</p>
-<p class="fragment">The capital of France is Paris. It is the largest city in France and a major center of culture, commerce, finance, industry, and transportation …</p>
-<p class="fragment">A. Paris &emsp; B. London &emsp; C. Brussels &emsp; D. Geneva</p></div><aside class="notes"><p><strong>2–4 min</strong></p>
-<ul>
-<li>Take a few suggestions before showing each continuation. What sort of document might the last one come from?</li>
-<li>All three make sense as continuations. Which one would you want if you typed the question into a chat window?</li>
-<li>What are some other issues that a base model trained on internet text, books, etc., may demonstrate?</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>5M, slides 4–5.</li>
-</ul></aside></section>
+<template data-pause></template><ul>
+<li><code>The capital of France is Paris.</code></li>
+
+<template data-pause></template>
+<li><code>The capital of France is Paris. It is the largest city in France and a major center of culture, commerce, finance, industry, and transportation …</code></li>
+
+<template data-pause></template>
+<li><code>A. Paris B. London C. Brussels D. Geneva</code></li>
+</ul></div></section>
 <section class="split"><div class="page"><h2>The assistant</h2>
 <p>Most people interact with LLMs via a chat interface.
 You can ask questions, chat with it, etc.</p>
@@ -61,105 +44,52 @@ You can ask questions, chat with it, etc.</p>
   <div>Absolutely! Tell me what you have, and I’ll come up with a few ideas.</div>
   <div class="questioner">I have chicken thighs, broccoli, carrots, garlic, and a lime, plus all my pantry staples.</div>
   <div>Perfect! You’ve got everything you need for a flavorful Garlic Lime Chicken Stir‑Fry.</div>
-</div></div><aside class="notes"><p><strong>4–5 min</strong></p>
-<ul>
-<li>Some of this is formatting. The app handles text or speech input and displays the replies.</li>
-<li>We also need to make the responses “chat-like”. Why does the assistant ask what’s in the fridge instead of continuing to write the user’s side of the conversation?</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>5M, slide 10. Shortened from the original chat. The exchange plays automatically. Use the control beneath the chat to pause or replay it.</li>
-</ul></aside></section>
+</div></div></section>
 <section class="standard"><div class="page"><h2>The assistant is a document</h2>
-<p>What the model sees when you type into a chat window (Qwen2.5)</p>
+<p>When you type into a chat window the model gets text transcript:</p>
 <pre><code class="language-text">&lt;|im_start|&gt;system
 You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
 &lt;|im_start|&gt;user
 What is the capital of France?&lt;|im_end|&gt;
 &lt;|im_start|&gt;assistant
 </code></pre>
-<p class="fragment">The model continues this document. The product uses the markup to create the chat.</p></div><aside class="notes"><p><strong>7–9 min</strong></p>
-<ul>
-<li>Ask which words the user typed. Who supplied the rest? Where does the model begin generating?</li>
-<li>This chat template is a fixed text format. Different model families use different formats.</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>5M, slide 11. Qwen2.5 template example.</li>
-</ul></aside></section>
+<template data-pause></template><p>The model continues this document. The product uses the markup to create the chat.</p></div></section>
 <section class="standard"><div class="page"><h2>Special tokens</h2>
 <p>Tokens like <code>&lt;|im_start|&gt;</code> and <code>&lt;|im_end|&gt;</code> carry specific meaning for the chat interface.</p>
-<p>The model learns what they mean during training.</p></div><aside class="notes"><p><strong>9–10 min</strong></p>
-<ul>
-<li>The tokenizer recognizes these special strings. The training examples show the model what tends to follow them.</li>
-<li>Ask what would happen if the examples contained only multiple-choice quizzes.</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>5M, slides 12–13.</li>
-</ul></aside></section>
+<p>The model learns what they mean during training.</p></div></section>
 <section class="standard"><div class="page"><h2>Fine-tuning for instruct</h2>
 <p>For a chat assistant, we can use transcripts in the chat format with an ideal assistant reply to <strong>fine-tune</strong> the model.</p>
-<p class="fragment">This calibrates things like: How long should the answer be? How should it be formatted? When should the assistant refuse?</p></div><aside class="notes"><p><strong>10–11 min</strong></p>
+<template data-pause></template><p>This calibrates things like:</p>
 <ul>
-<li>In the example from 5M, the training loss is computed on the assistant’s tokens.</li>
-<li>The model may learn to give confident, complete replies even when it doesn’t “know”. Ask what an example of a good uncertain reply would look like.</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>5M, slides 13–14.</li>
-</ul></aside></section>
+<li>How long should the answer be?</li>
+<li>How should it be formatted?</li>
+<li>When should the assistant refuse?</li>
+</ul></div></section>
 <section class="standard"><div class="page"><h2>The system prompt</h2>
-<p>In addition to changing the model itself, we can append on a “system prompt” that primes the model with relevant knowledge and instructions.</p>
+<p>In addition to changing the model itself, we can append on a <strong>system prompt</strong> that primes the model with relevant knowledge and instructions.</p>
 <p>This is some text at the beginning of the context window that sets persona, tone, rules, and often knowledge (today’s date, the user’s name, which tools exist).</p>
-<p><a href="https://docs.anthropic.com/en/release-notes/system-prompts">Claude’s system prompts</a></p></div><aside class="notes"><p><strong>11–13 min</strong></p>
-<ul>
-<li>Return to “You are Qwen … You are a helpful assistant.” What would you change to give the assistant a different persona?</li>
-<li>In the original lab, groups wrote a hidden system prompt and another group had ten questions to infer it. Which would be easier to detect, a persona or a single forbidden topic?</li>
-<li>Relate this to the instructions students put in AGENTS.md on Monday. Ask whether typing a new instruction changes the trained parameters.</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>5M, slides 15–17.</li>
-</ul></aside></section>
+<p><a href="https://docs.anthropic.com/en/release-notes/system-prompts">Claude’s system prompts</a></p></div></section>
 <section class="standard"><div class="page"><div class="transcript">
   <h2>What the user sees</h2>
   <h2>What the model sees</h2>
   <div class="lesson-chat" id="user-view"></div>
 <pre><code>&lt;|im_start|&gt;system
 You are a helpful assistant.&lt;|im_end|&gt;
-<span class="fragment">&lt;|im_start|&gt;user
+<template data-pause></template><span>&lt;|im_start|&gt;user
 <span data-speaker="user">What is the capital of France?</span>&lt;|im_end|&gt;
-&lt;|im_start|&gt;assistant
-</span><span class="fragment"><span data-speaker="assistant">The capital of France is Paris.</span>&lt;|im_end|&gt;
-</span><span class="fragment">&lt;|im_start|&gt;user
+&lt;|im_start|&gt;assistant</span>
+<template data-pause></template><span><span data-speaker="assistant">The capital of France is Paris.</span>&lt;|im_end|&gt;</span>
+<template data-pause></template><span>&lt;|im_start|&gt;user
 <span data-speaker="user">And its population?</span>&lt;|im_end|&gt;
 &lt;|im_start|&gt;assistant</span></code></pre>
-</div></div><aside class="notes"><p><strong>15–17 min</strong></p>
-<ul>
-<li>Advance once for the question, once for the reply and once for the follow-up. Ask what “its” refers to.</li>
-<li>What would “its” mean without the first exchange? Could the user still mean France instead of Paris?</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>6M, slide 7.</li>
-</ul></aside></section>
+</div></div></section>
 <section class="figure"><div class="page"><h2>The model is stateless</h2>
 <div class="turn-diagram" aria-label="Inputs and outputs for three consecutive calls">
   <div><b>Turn 1</b><div class="turn-context"><span>System</span><span>You 1</span></div><div class="model">LLM</div><em>Reply 1</em></div>
-  <div class="fragment"><b>Turn 2</b><div class="turn-context"><span>System</span><span>You 1</span><em>Reply 1</em><span>You 2</span></div><div class="model">LLM</div><em>Reply 2</em></div>
-  <div class="fragment"><b>Turn 3</b><div class="turn-context"><span>System</span><span>You 1</span><em>Reply 1</em><span>You 2</span><em>Reply 2</em><span>You 3</span></div><div class="model">LLM</div><em>Reply 3</em></div>
+<template data-pause></template>  <div><b>Turn 2</b><div class="turn-context"><span>System</span><span>You 1</span><em>Reply 1</em><span>You 2</span></div><div class="model">LLM</div><em>Reply 2</em></div>
+<template data-pause></template>  <div><b>Turn 3</b><div class="turn-context"><span>System</span><span>You 1</span><em>Reply 1</em><span>You 2</span><em>Reply 2</em><span>You 3</span></div><div class="model">LLM</div><em>Reply 3</em></div>
 </div>
-
-<p>The chat app includes earlier turns in the next request. The model itself doesn't know anything about your interactions.</p></div><aside class="notes"><p><strong>17–18 min</strong></p>
-<ul>
-<li>Trace “you 1” across all three rows. Ask students to find “reply 1” in the third row. Who kept it between calls?</li>
-<li>This shows the logical input. Implementations can cache work for earlier tokens. An app can also omit or summarize old messages.</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>6M, slide 8. Press Space to add each turn.</li>
-</ul></aside></section>
+<template data-pause></template><p>The chat app includes earlier turns in the next request. The model itself doesn't know anything about your interactions.</p></div></section>
 <section class="figure"><div class="page"><h2>The context</h2>
 <p>The <strong>context</strong> consists of everything that gets passed into the model.</p>
 <p>Some modern LLMs have context windows of about 1 million tokens.</p>
@@ -177,32 +107,28 @@ You are a helpful assistant.&lt;|im_end|&gt;
     <div style="--dot: var(--blue)">Files and tool results <span>110,000</span></div>
     <div style="--dot: #d3dcec">Available <span>32,000</span></div>
   </div>
-</div></div><aside class="notes"><p><strong>18–19 min</strong></p>
-<ul>
-<li>These are rounded example counts for a long coding session. The proportions depend on the conversation, the tools enabled and how much material they return.</li>
-<li>Ask what happens when the assistant reads a long file. The request to read it might take a few tokens. The text returned could take thousands.</li>
-</ul>
-<p><strong>Sources</strong></p>
-<ul>
-<li><a href="https://developers.openai.com/api/docs/models/compare?model=gpt-4.1">GPT-4.1 context window</a></li>
-<li><a href="https://opencode.ai/docs/rules/">Project instructions</a> and <a href="https://opencode.ai/docs/tools/">tools</a></li>
-</ul></aside></section>
+</div></div></section>
 <section class="standard"><div class="page"><h2>Mitigating context limitations</h2>
 <p><strong>Compacting.</strong> Summarize the context so far and use this as the new context. What might we lose?</p>
 <p><strong>Agents and tools.</strong> Use a new model call to do a self-contained task. Keep only its output in the main conversation.</p>
-<p><strong>Memory.</strong> Save information outside the conversation and bring it back into context as needed.</p></div><aside class="notes"><p><strong>19–21 min</strong></p>
-<ul>
-<li>Which of these approaches would you use if the chat were about to run out of space? Start with compacting.</li>
-</ul>
-<p><strong>Source</strong></p>
-<ul>
-<li>6M, slide 17.</li>
-</ul></aside></section>
+<p><strong>Memory.</strong> Save information outside the conversation and bring it back into context as needed.</p></div></section>
   </div>
 </div>
 <script src="../../vendor/reveal/reveal.js"></script>
 <script src="../../vendor/reveal/notes.js"></script>
 <script>
+// Give each group a shared Reveal step without changing the slide layout.
+for (const page of document.querySelectorAll('.slides .page')) {
+  page.querySelectorAll('[data-pause]').forEach((pause, step) => {
+    let block = pause.nextElementSibling;
+    while (block && !block.hasAttribute('data-pause')) {
+      block.classList.add('fragment');
+      block.dataset.fragmentIndex = step;
+      block = block.nextElementSibling;
+    }
+    pause.remove();
+  });
+}
 Reveal.initialize({
   width: 1280, height: 720, margin: 0, center: false, hash: true,
   transition: 'none', backgroundTransition: 'none', controls: false,

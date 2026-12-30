@@ -9,7 +9,11 @@ sessions:
   end: '10:45'
 ---
 
-<a class="lab-download" href="tokenizers.ipynb" download>1. Tokenizers ↓</a> &nbsp; <a class="lab-download" href="qwen.ipynb" download>2. Next-token probabilities ↓</a>
+<div class="notebook-links">
+  <span>Notebooks</span>
+  <a href="tokenizers.ipynb" download>tokenizers.ipynb</a>
+  <a href="qwen-predict.ipynb" download>qwen-predict.ipynb</a>
+</div>
 
 ## Tokenizers
 
@@ -22,14 +26,14 @@ Otherwise use an AI on your device.
 
 Try the GPT-2 example. Change `Paris` to `Pris`. What changed in each of the two lists?
 
-Mark your guesses on paper with `|` between tokens. The symbol `␣` stands for a space.
+Draw a vertical line directly on each example wherever you think one token ends and the next begins. The symbol `␣` stands for a space.
 
-| Text | Your guess |
-| --- | --- |
-| `Shanghai` | |
-| `␣Shanghai` | |
-| `I study in Shanghai.` | |
-| `我在上海学习。` | |
+| Text |
+| --- |
+| `Shanghai` |
+| `␣Shanghai` |
+| `I study in Shanghai.` |
+| `我在上海学习。` |
 
 ### Visualize the tokens
 
@@ -56,17 +60,17 @@ What surprised you? If two counts match, did the tokens split in the same places
 
 ## Next Token {.worksheet-page .next-token}
 
-Switch who’s at the keyboard. Open `qwen.ipynb` in Colab or locally and run the setup cells. While Qwen loads, write your guesses in the table below. Use `␣` to show any spaces.
+Switch who’s at the keyboard. Open `qwen-predict.ipynb` in Colab or locally and run the setup cells. While Qwen loads, write your guess for the next token directly after each prompt. Use `␣` to show any spaces.
 
-### 2A. What comes next?
+### What comes next?
 
 For the second prompt, leave a space after `is`. Treat Freedonia as a made-up country.
 
-| Prompt | Your guess | Top token | P(top token) |
-| --- | --- | --- | --- |
-| `The capital of France is` | | | |
-| `The capital of France is␣` | | | |
-| `The capital of Freedonia is` | | | |
+| Prompt | Top token | P(top token) |
+| --- | --- | --- |
+| `The capital of France is` | | |
+| `The capital of France is␣` | | |
+| `The capital of Freedonia is` | | |
 
 Which prompt gives its most likely token the highest probability? What effect did the space have? If you guessed a whole word, did Qwen treat it as one token?
 {: .answer style="--answer-space: 11mm"}
@@ -74,7 +78,7 @@ Which prompt gives its most likely token the highest probability? What effect di
 Add the most likely token to one of your prompts. Write down what you expect next before running `show` again. Did you get the answer you expected?
 {: .answer style="--answer-space: 11mm"}
 
-### 2B. Your own pairs
+### Your own pairs
 
 Choose a partial sentence stating a fact from some domain you are interested in. For example, `The largest mammal is the`. Now replace the subject with something nonsensical or that doesn’t exist. For example, `The largest reptavian is the`.
 
@@ -88,16 +92,16 @@ Ask your partner to predict which prompt will give the top token a higher probab
 What is the general outcome? Are there patterns you noticed? Anything unexpected?
 {: .answer style="--answer-space: 11mm"}
 
-### 2C. Predict, sample, append, repeat
+### Predict, sample, append, repeat
 
 Run the sampling cell a few times, one token at a time. Did Qwen always pick the most likely token?
 
-### 2D. Color the continuation
+### Color the continuation
 
 Automate the loop. Show the result as a paragraph with each generated token’s color intensity proportional to its probability. Run the same prompt twice and display both paragraphs together. Where did the two versions diverge? How strong was the color there?
 {: .answer style="--answer-space: 11mm"}
 
-### 2E. Tiny edit, big change (optional)
+### Tiny edit, big change (optional)
 
 Can you make Qwen’s continuation go completely off track by changing just one character in the prompt? Show your partner both continuations and see if they can guess the edit.
 

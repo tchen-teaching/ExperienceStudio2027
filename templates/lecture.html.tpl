@@ -16,7 +16,7 @@
         <a class="course" href="../../index.html">$course <em>$subtitle</em><span class="term">$term</span></a>
         <h1>$title</h1>
       </div>
-      $notes
+$notes
     </section>
     $content
   </div>
@@ -24,6 +24,18 @@
 <script src="../../vendor/reveal/reveal.js"></script>
 <script src="../../vendor/reveal/notes.js"></script>
 <script>
+// Give each group a shared Reveal step without changing the slide layout.
+for (const page of document.querySelectorAll('.slides .page')) {
+  page.querySelectorAll('[data-pause]').forEach((pause, step) => {
+    let block = pause.nextElementSibling;
+    while (block && !block.hasAttribute('data-pause')) {
+      block.classList.add('fragment');
+      block.dataset.fragmentIndex = step;
+      block = block.nextElementSibling;
+    }
+    pause.remove();
+  });
+}
 Reveal.initialize({
   width: 1280, height: 720, margin: 0, center: false, hash: true,
   transition: 'none', backgroundTransition: 'none', controls: false,

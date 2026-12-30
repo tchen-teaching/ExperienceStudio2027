@@ -35,6 +35,11 @@
   start: '10:30'
   end: '12:00'
   title: Webapps/Servers
+- date: '2027-01-12'
+  start: '11:00'
+  end: '12:00'
+  title: Project Work Time
+  description: Use feedback from the other groups to improve your project and prepare for the partner follow-up.
 - date: '2027-01-13'
   assignment: true
   title: Community Partner Followup
@@ -47,6 +52,21 @@
   start: '09:30'
   end: '10:00'
   title: Alignment
+- date: '2027-01-13'
+  start: '10:00'
+  end: '11:00'
+  title: Fine-Tuning Lab
+  description: Work in pairs to collect or write training examples for Qwen. Set aside a few examples for testing. Fine-tune the model, then compare its predictions before and after training on the examples you held out.
+- date: '2027-01-14'
+  start: '09:00'
+  end: '10:00'
+  title: Presentation Lab
+  description: Use AI to draft slides for your final demo. Show what your partner needed and what you changed. Practice with another group and revise your slides based on their feedback.
+- date: '2027-01-14'
+  start: '10:00'
+  end: '12:00'
+  title: Project Work Time
+  description: Finish your revisions, test the task again and rehearse Friday’s demo with your group.
 - date: '2027-01-15'
   start: 09:00
   end: '12:00'

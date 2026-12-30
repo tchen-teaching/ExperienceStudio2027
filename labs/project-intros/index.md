@@ -19,8 +19,9 @@ sessions:
 
 ### Week 2
 
-- **Tue, Jan 12** *In class*: [Group feedback session](../group-feedback/index.html) (10am–12pm). We’ll likely do a few rounds so you can show your work to different groups and try their projects.
+- **Tue, Jan 12** *In class*: [Group feedback session](../group-feedback/index.html) (9–11am). Try other groups’ projects, then use project work time (11am–noon) to act on feedback.
 - **Wed, Jan 13** *HW*: [Follow up with your community partner](../../hw/community-partner-followup.html) (by Wednesday evening).
+- **Thu, Jan 14** *In class*: Presentation Lab (9–10am). Use project work time (10am–noon) to finish revisions and rehearse your demo.
 - **Fri, Jan 15** *In class*: Give your final demo. Show what changed after the follow-up and explain what each person contributed.
 
 ## Projects {#projects}

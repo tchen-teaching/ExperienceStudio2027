@@ -91,6 +91,7 @@ const activities = [
     "",
     "lectures/context/index.html",
     "",
+    true,
     true
   ],
   [
@@ -101,6 +102,7 @@ const activities = [
     "",
     "labs/chatbot/index.html",
     "",
+    true,
     true
   ],
   [
@@ -173,13 +175,20 @@ const activities = [
   ],
   [
     12,
-    "10:00",
-    "12:00",
+    "09:00",
+    "11:00",
     "Group Feedback Session",
     "",
     "labs/group-feedback/index.html",
     "",
     true
+  ],
+  [
+    12,
+    "11:00",
+    "12:00",
+    "Project Work Time",
+    "Use feedback from the other groups to improve your project and prepare for the partner follow-up."
   ],
   [
     13,
@@ -194,6 +203,27 @@ const activities = [
     "10:00",
     "Alignment",
     ""
+  ],
+  [
+    13,
+    "10:00",
+    "11:00",
+    "Fine-Tuning Lab",
+    "Work in pairs to collect or write training examples for Qwen. Set aside a few examples for testing. Fine-tune the model, then compare its predictions before and after training on the examples you held out."
+  ],
+  [
+    14,
+    "09:00",
+    "10:00",
+    "Presentation Lab",
+    "Use AI to draft slides for your final demo. Show what your partner needed and what you changed. Practice with another group and revise your slides based on their feedback."
+  ],
+  [
+    14,
+    "10:00",
+    "12:00",
+    "Project Work Time",
+    "Finish your revisions, test the task again and rehearse Friday’s demo with your group."
   ],
   [
     15,

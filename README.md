@@ -27,7 +27,13 @@ Run this from the repository root with [uv](https://docs.astral.sh/uv/).
 uv run build.py
 ```
 
-Alternatively, run `python build.py` in an environment with Markdown and PyYAML installed. The pinned versions are listed at the top of the script. The generated HTML and schedule.js belong in the repository so the deployed site needs no Python or build step.
+Alternatively, run `python build.py` with Markdown, PyYAML and Playwright installed. The pinned versions are listed at the top of the script.
+
+### Handout PDFs and Gradescope
+
+The build uses installed Google Chrome through Playwright to print each handout and homework page to A4 in `pdfs/`. The **PDF** links on the handout and Labs list point to the same file. For Gradescope, upload that file as the assignment template so page breaks and answer areas match. If you change a worksheet after setting up Gradescope, check the page assignments again.
+
+Commit `pdfs/` (including `manifest.json`) with the generated HTML and `schedule.js`. The build reuses saved PDFs when the HTML, stylesheets and fonts are unchanged. To force a fresh export of one handout, remove its generated PDF and rebuild.
 
 ## Public course site
 
@@ -77,7 +83,9 @@ Start a new deck by copying `templates/lecture.md` to `lectures/my-topic/index.m
 
 - Plain Markdown works on standard slides. Put `{.question}`, `{.split}` or `{.figure}` on the first line of a slide for a discussion prompt, text with an image on the right, or a wide figure.
 - Place images under `lectures/my-topic/images/` and reference them with `![Description](images/file.png)`. For the split layout, put one image in its own paragraph.
-- Use `<span class="fragment">answer</span>` to reveal text on advance. An optional `index.js` in the lecture folder runs after the deck loads. The sampler in `lectures/next-token/index.js` demonstrates this.
+- Put `\pause` on its own line to reveal everything below it on the next advance. Each additional `\pause` starts a new group. For example, put one before a paragraph and its bullet list to reveal them together.
+- For one bullet at a time, put `\pause` before each bullet. Inside an HTML layout, a pause reveals the following elements in that container only.
+- An optional `index.js` in the lecture folder runs after the deck loads. The sampler in `lectures/next-token/index.js` demonstrates this.
 - Use the arrow keys to advance, **F** for fullscreen, **Esc** for overview and **S** for presenter notes. Use the local preview server for speaker view. Reveal.js 5.2.1 and its notes plugin are bundled in `vendor/reveal/` with the MIT license.
 - The shared layout lives in `templates/lecture.html.tpl` and `lecture.css`. Check longer slides in the browser for fit on the 16:9 canvas.
 
