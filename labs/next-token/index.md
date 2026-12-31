@@ -55,7 +55,7 @@ Add the three tokenizers to your visualization. Record the token counts for all 
 | `我在上海学习。` | | | | |
 | Your own example | | | | |
 
-What surprised you? If two counts match, did the tokens split in the same places?
+How did the results compare with your guesses? If two counts match, did the tokens split in the same places?
 {: .answer style="--answer-space: 11mm"}
 
 ## Next Token {.worksheet-page .next-token}
@@ -89,20 +89,20 @@ Ask your partner to predict which prompt will give the top token a higher probab
 | 1a. | | |
 | 1b. | | |
 
-What is the general outcome? Are there patterns you noticed? Anything unexpected?
+Was the model more confident about the next token for the real example? How did your results compare with what you got for France and Freedonia?
 {: .answer style="--answer-space: 11mm"}
 
-### Predict, sample, append, repeat
+### Generating text one token at a time
 
-Run the sampling cell a few times, one token at a time. Did Qwen always pick the most likely token?
+So far we’ve been picking the most likely token ourselves. Run the sampling cell a few times. Did Qwen always pick the most likely token?
 
-### Color the continuation
+### Visualizing the probabilities
 
-Automate the loop. Show the result as a paragraph with each generated token’s color intensity proportional to its probability. Run the same prompt twice and display both paragraphs together. Where did the two versions diverge? How strong was the color there?
+Write a loop to do this for you. Display the text as a paragraph with the color intensity of each generated token proportional to its probability. Run this twice with the same prompt and display both paragraphs together. Where do they first differ? How likely were the two tokens Qwen picked there?
 {: .answer style="--answer-space: 11mm"}
 
-### Tiny edit, big change (optional)
+### Changing one character in the prompt (optional)
 
-Can you make Qwen’s continuation go completely off track by changing just one character in the prompt? Show your partner both continuations and see if they can guess the edit.
+Can you get Qwen to write about something completely different by changing one character in the prompt? See if your partner can guess what you changed. How would you check whether the same thing might have happened without changing the prompt?
 
 If you have extra time, try the temperature experiment.

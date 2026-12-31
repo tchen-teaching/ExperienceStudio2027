@@ -19,7 +19,7 @@ function eventButton([date, start, end, title, description, lab, topic, direct, 
   const hasDetails = description || lab;
   const button = document.createElement(direct ? 'a' : hasDetails ? 'button' : 'div');
   const duration = start ? minutes(end) - minutes(start) : 0;
-  const range = start ? clock(start, minutes(start) < 720 && minutes(end) >= 720) + ' – ' + clock(end) : '';
+  const range = assignment && end && !start ? 'Due ' + clock(end) : start ? clock(start, minutes(start) < 720 && minutes(end) >= 720) + ' – ' + clock(end) : '';
   button.className = 'event';
   if (assignment) {
     button.classList.add('assignment');

@@ -133,7 +133,10 @@ def sessions(rows, source, page_title=None):
         assignment = row.get('assignment') == 'true'
         start, end = row.get('start', ''), row.get('end', '')
         if assignment and not start and not end:
-            yield [day.day, '', '', row['title'], row.get('description', '')]
+            due = row.get('due', '')
+            if due and not re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d', due):
+                raise ValueError(f'{source}: use HH:MM for the deadline')
+            yield [day.day, '', due, row['title'], row.get('description', '')]
             continue
         if not all(re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d', t) for t in (start, end)):
             raise ValueError(f'{source}: use HH:MM in 24-hour time')
@@ -285,8 +288,12 @@ def build(output=ROOT):
         if path.parent == ROOT / 'hw':
             pdf_sources.append(path)
             submission = submission + pdf_link(path, '../')
-            due = next((row['date'] for row in calendar_rows if row.get('page') == path.relative_to(ROOT).as_posix()), None)
-            label = date.fromisoformat(due).strftime('Due %a, %b %d').replace(' 0', ' ') if due else ''
+            deadline = next((row for row in calendar_rows if row.get('page') == path.relative_to(ROOT).as_posix()), None)
+            label = date.fromisoformat(deadline['date']).strftime('Due %a, %b %d').replace(' 0', ' ') if deadline else ''
+            if deadline and deadline.get('due'):
+                hour, minute = map(int, deadline['due'].split(':'))
+                label += f" · {hour % 12 or 12}" + (f":{minute:02d}" if minute else "")
+                label += ' am' if hour < 12 else ' pm'
             submission = f'<div class="handout-row"><span>{label}</span><div class="handout-links">{submission}</div></div>'
         pages[path] = render('page', **shared, submission=submission, title=escape(meta['title']),
                              root='' if path.parent == ROOT else '../',

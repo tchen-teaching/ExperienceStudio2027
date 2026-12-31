@@ -212,6 +212,16 @@ const activities = [
     "Work in pairs to collect or write training examples for Qwen. Set aside a few examples for testing. Fine-tune the model, then compare its predictions before and after training on the examples you held out."
   ],
   [
+    13,
+    "11:00",
+    "12:00",
+    "Voice and Taste",
+    "",
+    "labs/voice/index.html",
+    "",
+    true
+  ],
+  [
     14,
     "09:00",
     "10:00",
@@ -268,8 +278,8 @@ const assignments = [
   [
     8,
     "",
-    "",
-    "Projects Plan",
+    "17:00",
+    "Project Plan",
     "",
     "hw/project-plan.html",
     "",

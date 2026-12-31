@@ -21,7 +21,8 @@
   page: hw/community-partner-interviews.md
 - date: '2027-01-08'
   assignment: true
-  title: Projects Plan
+  due: "17:00"
+  title: Project Plan
   page: hw/project-plan.md
 - date: '2027-01-11'
   start: '09:00'

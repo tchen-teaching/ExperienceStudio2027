@@ -99,7 +99,7 @@ Otherwise use an AI on your device.</p>
 </tr>
 </tbody>
 </table>
-<p class="answer" style="--answer-space: 11mm">What surprised you? If two counts match, did the tokens split in the same places?</p>
+<p class="answer" style="--answer-space: 11mm">How did the results compare with your guesses? If two counts match, did the tokens split in the same places?</p>
 <h2 class="worksheet-page next-token">Next Token</h2>
 <p>Switch who’s at the keyboard. Open <code>qwen-predict.ipynb</code> in Colab or locally and run the setup cells. While Qwen loads, write your guess for the next token directly after each prompt. Use <code>␣</code> to show any spaces.</p>
 <h3>What comes next?</h3>
@@ -156,13 +156,13 @@ Otherwise use an AI on your device.</p>
 </tr>
 </tbody>
 </table>
-<p class="answer" style="--answer-space: 11mm">What is the general outcome? Are there patterns you noticed? Anything unexpected?</p>
-<h3>Predict, sample, append, repeat</h3>
-<p>Run the sampling cell a few times, one token at a time. Did Qwen always pick the most likely token?</p>
-<h3>Color the continuation</h3>
-<p class="answer" style="--answer-space: 11mm">Automate the loop. Show the result as a paragraph with each generated token’s color intensity proportional to its probability. Run the same prompt twice and display both paragraphs together. Where did the two versions diverge? How strong was the color there?</p>
-<h3>Tiny edit, big change (optional)</h3>
-<p>Can you make Qwen’s continuation go completely off track by changing just one character in the prompt? Show your partner both continuations and see if they can guess the edit.</p>
+<p class="answer" style="--answer-space: 11mm">Was the model more confident about the next token for the real example? How did your results compare with what you got for France and Freedonia?</p>
+<h3>Generating text one token at a time</h3>
+<p>So far we’ve been picking the most likely token ourselves. Run the sampling cell a few times. Did Qwen always pick the most likely token?</p>
+<h3>Visualizing the probabilities</h3>
+<p class="answer" style="--answer-space: 11mm">Write a loop to do this for you. Display the text as a paragraph with the color intensity of each generated token proportional to its probability. Run this twice with the same prompt and display both paragraphs together. Where do they first differ? How likely were the two tokens Qwen picked there?</p>
+<h3>Changing one character in the prompt (optional)</h3>
+<p>Can you get Qwen to write about something completely different by changing one character in the prompt? See if your partner can guess what you changed. How would you check whether the same thing might have happened without changing the prompt?</p>
 <p>If you have extra time, try the temperature experiment.</p></div>
 </main>
 </body>

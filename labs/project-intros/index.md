@@ -13,9 +13,9 @@ sessions:
 ### Week 1
 
 - **Mon, Jan 4** *In class*: Hear about the [projects](#projects). <br> *HW*: Fill out the [interest survey](https://docs.google.com/forms/d/e/1FAIpQLSeh2FBwT1Vz9CqV89eC9HhRE-XG05QVCFdU5eom3_AummxIDg/viewform?usp=publish-editor) (by 6pm).
-- **Tue, Jan 5** *In class*: [Meet your group](../project-groups/index.html) and brainstorm ideas.  <br> *After class*:  do your [feasibility research](../../hw/feasibility-research.html) (by next day).
+- **Tue, Jan 5** *In class*: [Meet your group](../project-groups/index.html) and brainstorm ideas.  <br> *After class*:  Submit your [feasibility research](../../hw/feasibility-research.html) by Tuesday night and bring your notes to class Wednesday.
 - **Wed, Jan 6** *In class*: Compare what you found and [prepare for your interview](../project-planning/index.html). <br> *HW*: [Interview your community partner](../../hw/community-partner-interviews.html) and submit post-interview report (by Thursday evening).
-- **Fri, Jan 8** *In class*: Decide what to build and who will do what. <br> *HW*:  Submit your group's [project plan](../../hw/project-plan.html) (by Saturday night).
+- **Fri, Jan 8** *In class*: Decide what to build and who will do what. <br> *HW*:  Submit your group's [project plan](../../hw/project-plan.html) (by 5 pm Friday).
 
 ### Week 2
 
